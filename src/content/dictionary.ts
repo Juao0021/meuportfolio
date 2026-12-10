@@ -64,6 +64,14 @@ const pt = {
       titleB: "através da tecnologia.",
       lead: "Sites, sistemas e produtos digitais desenhados com rigor estético e construídos com engenharia de verdade.",
       pillars: ["Digital Experience", "Technology Solutions", "Digital Products"],
+      discover: "Descubra mais",
+    },
+    tiles: {
+      label: "Identidade NEXORA",
+      one: "Design · Tecnologia · Estratégia",
+      two: "Monograma NEXORA",
+      three: "Inovação que conecta possibilidades.",
+      four: "Technology & Digital Studio",
     },
     intro: {
       label: "A NEXORA",
@@ -303,6 +311,14 @@ const en: Dictionary = {
       titleB: "through technology.",
       lead: "Websites, systems and digital products designed with aesthetic rigor and built with real engineering.",
       pillars: ["Digital Experience", "Technology Solutions", "Digital Products"],
+      discover: "Discover more",
+    },
+    tiles: {
+      label: "NEXORA identity",
+      one: "Design · Technology · Strategy",
+      two: "NEXORA monogram",
+      three: "Innovation that connects possibilities.",
+      four: "Technology & Digital Studio",
     },
     intro: {
       label: "NEXORA",

@@ -3,6 +3,7 @@ const base = { fill: "none", stroke: "currentColor", strokeWidth: 1.6, strokeLin
 
 export const ArrowRight = (p: P) => (<svg viewBox="0 0 24 24" {...base} {...p}><path d="M4 12h16M14 6l6 6-6 6" /></svg>);
 export const ArrowUpRight = (p: P) => (<svg viewBox="0 0 24 24" {...base} {...p}><path d="M7 17 17 7M8 7h9v9" /></svg>);
+export const ArrowDown = (p: P) => (<svg viewBox="0 0 24 24" {...base} {...p}><path d="M12 4v16M6 14l6 6 6-6" /></svg>);
 export const ArrowLeft = (p: P) => (<svg viewBox="0 0 24 24" {...base} {...p}><path d="M20 12H4M10 6l-6 6 6 6" /></svg>);
 export const Check = (p: P) => (<svg viewBox="0 0 24 24" {...base} {...p}><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>);
 export const Play = (p: P) => (<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden {...p}><path d="M7 4.5v15l13-7.5z" /></svg>);

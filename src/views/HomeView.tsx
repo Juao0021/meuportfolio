@@ -1,7 +1,8 @@
 import Link from "next/link";
 import HeroSymbol from "@/components/HeroSymbol";
 import { ScrollWords } from "@/components/ScrollWords";
-import { ArrowRight, ArrowUpRight } from "@/components/icons";
+import { ArrowDown, ArrowRight } from "@/components/icons";
+import { BrandTiles } from "@/components/BrandTiles";
 import { href, type Locale } from "@/lib/i18n";
 import { getDictionary } from "@/content/dictionary";
 import { visibleProjects } from "@/content/projects";
@@ -17,36 +18,26 @@ export function HomeView({ locale }: { locale: Locale }) {
   return (
     <>
       <section className="hero" aria-labelledby="hero-title">
-        <div className="hero__bg" aria-hidden="true" />
-        <div className="hero__grid" aria-hidden="true" />
-        <div className="hero__stage" aria-hidden="true">
-          <div className="hero__orbit"><i /></div>
-        </div>
         <HeroSymbol />
+        <div className="hero__shade" aria-hidden="true" />
         <div className="wrap hero__content" data-in>
-          <div className="hero__top">
-            <span className="label" data-reveal="fade">{h.hero.eyebrow}</span>
-          </div>
-          <h1 id="hero-title" className="h-hero hero__title">
-            <span className="line-mask"><span style={{ ["--d" as string]: "0.05s" }}>{h.hero.titleA} <span className="em">{h.hero.titleEm}</span></span></span>{" "}
-            <span className="line-mask"><span style={{ ["--d" as string]: "0.15s" }}>{h.hero.titleB}</span></span>
+          <h1 id="hero-title" className="hero__title">
+            <span className="line-mask hero__word"><span style={{ ["--d" as string]: "0.05s" }}>NEXORA<i>.</i></span></span>
+            <span className="hero__studio" data-reveal="fade" style={{ ["--d" as string]: "0.25s" }}>{h.hero.eyebrow}</span>
+            <span className="line-mask hero__tag">
+              <span style={{ ["--d" as string]: "0.35s" }}>
+                {h.hero.titleA} <span className="em">{h.hero.titleEm}</span> {h.hero.titleB}
+              </span>
+            </span>
           </h1>
-          <div className="hero__bottom">
-            <div style={{ display: "grid", gap: 26 }}>
-              <p className="lead" data-reveal style={{ ["--d" as string]: "0.3s" }}>{h.hero.lead}</p>
-              <div className="hero__actions" data-reveal style={{ ["--d" as string]: "0.4s" }}>
-                <Link className="btn btn--primary" href={href(locale, "contact")}>{t.common.startProject} <ArrowUpRight /></Link>
-                <Link className="btn btn--ghost" href={href(locale, "projects")}>{t.common.seeProjects}</Link>
-              </div>
-            </div>
-            <div style={{ display: "grid", gap: 22, justifyItems: "start" }} data-reveal="fade">
-              <ul className="hero__pillars" aria-label="NEXORA">
-                {h.hero.pillars.map((p, i) => <li key={p}><span>0{i + 1}</span>{p}</li>)}
-              </ul>
-            </div>
-          </div>
+          <a className="hero__discover" href="#descubra" data-reveal style={{ ["--d" as string]: "0.5s" }}>
+            <span className="hero__discover-ico"><ArrowDown /></span>
+            {h.hero.discover}
+          </a>
         </div>
       </section>
+
+      <BrandTiles t={h.tiles} />
 
       <section className="section" aria-label={h.intro.label}>
         <div className="wrap intro-sec">

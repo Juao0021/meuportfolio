@@ -43,26 +43,26 @@ export function Nav({ locale, t }: { locale: Locale; t: Pick<Dictionary, "nav" |
   return (
     <header className={`nav${compact ? " is-compact" : ""}`}>
       <div className="nav__bar">
-        <Link className="brand" href={href(locale, "home")} aria-label={t.a11y.home}>
+        <Link className="brand nav__brand" href={href(locale, "home")} aria-label={t.a11y.home}>
           <Mark id="nav" />
           <Wordmark />
         </Link>
 
-        <nav className="nav__links" aria-label="Principal">
-          {KEYS.map((key) => (
-            <Link key={key} href={href(locale, key)} aria-current={isCurrent(key) ? "page" : undefined}>
-              {label(key)}
-            </Link>
-          ))}
-          <Link href={href(locale, "contact")} aria-current={isCurrent("contact") ? "page" : undefined}>
-            {t.nav.contact}
-          </Link>
-        </nav>
-
-        <div className="nav__end">
+        <div className="nav__pill">
+          <nav className="nav__links" aria-label="Principal">
+            {KEYS.map((key) => (
+              <Link key={key} href={href(locale, key)} aria-current={isCurrent(key) ? "page" : undefined}>
+                {label(key)}
+              </Link>
+            ))}
+          </nav>
           <LangSwitch locale={locale} pathname={pathname} label={t.a11y.language} />
-          <Link className="btn btn--primary btn--sm nav__cta" href={href(locale, "contact")}>
-            {t.nav.cta}
+          <Link
+            className="btn btn--primary btn--sm nav__cta"
+            href={href(locale, "contact")}
+            aria-current={isCurrent("contact") ? "page" : undefined}
+          >
+            {t.nav.contact}
             <ArrowUpRight />
           </Link>
           <button
