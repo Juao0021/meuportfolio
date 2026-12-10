@@ -1,0 +1,246 @@
+import Link from "next/link";
+import Image from "next/image";
+import { ArrowRight, ArrowUpRight } from "@/components/icons";
+import { ProcessLine } from "@/components/ProcessLine";
+import { TiltLink } from "@/components/Tilt";
+import { Faq } from "@/components/Faq";
+import { ContactForm } from "@/components/ContactForm";
+import { CONTACT } from "@/lib/contact";
+import { href, projectHref, type Locale } from "@/lib/i18n";
+import type { Dictionary } from "@/content/dictionary";
+import type { Project } from "@/content/projects";
+
+type T = { t: Dictionary; locale: Locale };
+
+export function Lines({ lines, base = 0, step = 0.08 }: { lines: string[]; base?: number; step?: number }) {
+  return (
+    <>
+      {lines.map((l, i) => (
+        <span key={i} className="line-mask">{i > 0 ? " " : null}
+          <span style={{ ["--d" as string]: `${base + i * step}s` }}>{l}</span>
+        </span>
+      ))}
+    </>
+  );
+}
+
+export function PageHead({ label, title, lead, children }: { label: string; title: string; lead?: string; children?: React.ReactNode }) {
+  return (
+    <header className="page-head">
+      <div className="wrap page-head__inner" data-in>
+        <span className="label" data-reveal>{label}</span>
+        <h1 className="h1"><Lines lines={[title]} base={0.05} /></h1>
+        {lead && <p className="lead" data-reveal style={{ ["--d" as string]: "0.25s" }}>{lead}</p>}
+        {children}
+      </div>
+    </header>
+  );
+}
+
+export function Pillars({ t, locale }: T) {
+  const p = t.home.pillars;
+  return (
+    <section className="section" aria-labelledby="pilares">
+      <div className="wrap">
+        <div className="section-head section-head--split">
+          <div className="grid" style={{ display: "grid", gap: 22 }}>
+            <span className="label" data-reveal>{p.label}</span>
+            <h2 id="pilares" className="h2" data-reveal>{p.title}</h2>
+          </div>
+        </div>
+        <div className="pillars">
+          {p.items.map((it, i) => (
+            <article key={it.key} className="pillar" data-reveal style={{ ["--d" as string]: `${i * 0.08}s` }}>
+              <span className="pillar__n">0{i + 1}</span>
+              <h3 className="pillar__name">{it.name}</h3>
+              <div style={{ display: "grid", gap: 16 }}>
+                <p className="pillar__text">{it.text}</p>
+                <ul className="pillar__tags">{it.tags.map((tag) => <li key={tag} className="tag">{tag}</li>)}</ul>
+              </div>
+              <span className="pillar__arrow" aria-hidden="true"><ArrowRight /></span>
+              <Link className="pillar__go" href={href(locale, "solutions", it.key)} aria-label={`${it.name} — ${t.common.learnMore}`} />
+            </article>
+          ))}
+        </div>
+        <p className="unique" data-reveal>{t.brand.unique}</p>
+      </div>
+    </section>
+  );
+}
+
+export function Process({ t }: { t: Dictionary }) {
+  const p = t.home.process;
+  return (
+    <section className="section" aria-labelledby="processo">
+      <div className="wrap">
+        <div className="section-head">
+          <span className="label" data-reveal>{p.label}</span>
+          <h2 id="processo" className="h2" data-reveal style={{ maxWidth: "18ch" }}>{p.title}</h2>
+        </div>
+        <ol className="process">
+          <ProcessLine />
+          {p.steps.map((s, i) => (
+            <li key={s.n} className="step" data-in style={{ ["--d" as string]: `${i * 0.1}s` }}>
+              <span className="step__dot" aria-hidden="true" />
+              <span className="step__n" aria-hidden="true">{s.n}</span>
+              <h3 className="step__title">{s.title}</h3>
+              <p className="step__text">{s.text}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
+
+export function KindBadge({ kind, t }: { kind: Project["kind"]; t: Dictionary }) {
+  return <span className={`kind kind--${kind}`}>{t.common.kinds[kind]}</span>;
+}
+
+export function CaseItem({ p, t, locale, wide = false, priority = false }: T & { p: Project; wide?: boolean; priority?: boolean }) {
+  const phone = p.gallery.find((g) => g.device === "mobile");
+  const link = projectHref(locale, p.slug);
+  return (
+    <article className={`case${wide ? " case--wide" : ""}`}>
+      <div className="case__mw" data-reveal="clip">
+        <TiltLink href={link} label={`${p.name} — ${t.common.seeCase}`}>
+          <Image src={p.cover.src} alt={p.cover.alt[locale]} width={p.cover.w} height={p.cover.h} sizes="(min-width: 900px) 66vw, 100vw" priority={priority} />
+        </TiltLink>
+        {phone && !wide && (
+          <span className="case__phone" aria-hidden="true">
+            <Image src={phone.src} alt="" width={phone.w} height={phone.h} sizes="180px" />
+          </span>
+        )}
+      </div>
+      <div className="case__meta" data-reveal>
+        <div className="case__top">
+          <span className="case__index">{p.index}</span>
+          <KindBadge kind={p.kind} t={t} />
+        </div>
+        <h3 className="case__name"><Link href={link}>{p.name}</Link></h3>
+        <p className="muted small mono">{p.category[locale]}</p>
+        <p className="case__sum">{p.summary[locale]}</p>
+        <Link className="link-arrow" href={link}>{t.common.seeCase} <ArrowRight /></Link>
+      </div>
+    </article>
+  );
+}
+
+export function OsBand({ t, locale, project }: T & { project: Project }) {
+  const o = t.home.os;
+  return (
+    <section className="section section--tight" aria-labelledby="nexora-os">
+      <div className="wrap">
+        <div className="os-band" data-reveal>
+          <div className="os-band__inner">
+            <div style={{ display: "grid", gap: 26 }}>
+              <span className="label">{o.label} · {t.common.kinds.product}</span>
+              <h2 id="nexora-os" className="os-band__title">NEXORA <span>OS</span></h2>
+              <p className="lead">{o.text}</p>
+              <ul className="os-band__feats">
+                {project.features[locale].slice(0, 6).map((f) => <li key={f} className="tag">{f}</li>)}
+              </ul>
+              <p className="muted small">{o.note}</p>
+              <div><Link className="btn btn--primary" href={projectHref(locale, project.slug)}>{o.cta} <ArrowUpRight /></Link></div>
+            </div>
+            <div className="os-band__media">
+              <Image src={project.cover.src} alt={project.cover.alt[locale]} width={project.cover.w} height={project.cover.h} sizes="(min-width: 1000px) 55vw, 100vw" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function Manifesto({ t }: { t: Dictionary }) {
+  const m = t.home.manifesto;
+  return (
+    <section className="section manifesto" aria-labelledby="manifesto">
+      <div className="wrap">
+        <span className="label" data-reveal id="manifesto">{m.label}</span>
+        <p className="manifesto__lines" data-in style={{ marginTop: 40 }}>
+          <Lines lines={m.lines} step={0.12} />
+        </p>
+      </div>
+    </section>
+  );
+}
+
+export function Founder({ t }: { t: Dictionary }) {
+  const f = t.home.founder;
+  return (
+    <section className="section--tight" aria-label={f.label}>
+      <div className="wrap">
+        <div className="founder" data-reveal>
+          <span className="label">{f.label}</span>
+          <div>
+            <p className="founder__name">{f.name}</p>
+            <p className="muted small mono">{f.role}</p>
+          </div>
+          <p className="founder__text">{f.text}</p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function FaqSection({ t }: { t: Dictionary }) {
+  return (
+    <section className="section" aria-labelledby="faq">
+      <div className="wrap faq">
+        <div className="section-head">
+          <span className="label" data-reveal>FAQ</span>
+          <h2 id="faq" className="h2" data-reveal>{t.home.faqTitle}</h2>
+        </div>
+        <div data-reveal><Faq items={t.faq} /></div>
+      </div>
+    </section>
+  );
+}
+
+export function Channels({ t }: { t: Dictionary }) {
+  const c = t.contact;
+  return (
+    <div className="channels">
+      <a className="channel" href={`https://wa.me/${CONTACT.whatsappNumber}`} target="_blank" rel="noopener noreferrer">
+        <span>{c.whatsapp}</span><span>{CONTACT.whatsappDisplay}<span className="sr-only"> {t.a11y.newTab}</span></span>
+      </a>
+      <a className="channel" href={`mailto:${CONTACT.email}`}>
+        <span>{c.email}</span><span>{CONTACT.email}</span>
+      </a>
+      <a className="channel" href={CONTACT.instagram} target="_blank" rel="noopener noreferrer">
+        <span>{c.instagram}</span><span>{CONTACT.instagramHandle}<span className="sr-only"> {t.a11y.newTab}</span></span>
+      </a>
+    </div>
+  );
+}
+
+export function ContactSection({ t, id = "contato" }: { t: Dictionary; id?: string }) {
+  const h = t.home.contact;
+  return (
+    <section className="section" id={id} aria-labelledby={`${id}-t`}>
+      <div className="wrap contact">
+        <div>
+          <span className="label" data-reveal>{h.label}</span>
+          <h2 id={`${id}-t`} className="h2" data-reveal style={{ marginTop: 22 }}>{h.title}</h2>
+          <p className="lead" data-reveal style={{ marginTop: 22 }}>{h.text}</p>
+          <div data-reveal><Channels t={t} /></div>
+        </div>
+        <div data-reveal><ContactForm t={t.contact.form} /></div>
+      </div>
+    </section>
+  );
+}
+
+export function CtaBand({ t, locale, title }: T & { title?: string }) {
+  return (
+    <section className="wrap">
+      <div className="cta-band" data-in>
+        <span className="label" data-reveal>{t.brand.unique}</span>
+        <h2 className="cta-band__title"><Lines lines={[title ?? t.home.contact.title]} /></h2>
+        <div data-reveal><Link className="btn btn--primary" href={href(locale, "contact")}>{t.common.startProject} <ArrowUpRight /></Link></div>
+      </div>
+    </section>
+  );
+}
