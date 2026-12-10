@@ -1,5 +1,6 @@
 import { getDictionary } from "@/content/dictionary";
 import { visibleProjects } from "@/content/projects";
+import { withOsMedia } from "@/content/os-media";
 import type { Locale } from "@/lib/i18n";
 import { CaseItem, CtaBand, KindBadge, PageHead } from "./sections";
 
@@ -16,7 +17,7 @@ export function ProjectsView({ locale }: { locale: Locale }) {
       </PageHead>
       <section className="section" style={{ paddingTop: 0 }}>
         <div className="wrap work">
-          {visibleProjects.map((p, i) => (
+          {visibleProjects.map(withOsMedia).map((p, i) => (
             <CaseItem key={p.slug} p={p} t={t} locale={locale} priority={i === 0} wide={p.kind === "product"} />
           ))}
         </div>

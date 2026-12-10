@@ -45,6 +45,7 @@ export default function HeroSymbol() {
     (async () => {
       const THREE = await import("three");
       const { RoomEnvironment } = await import("three/addons/environments/RoomEnvironment.js");
+      const { toCreasedNormals } = await import("three/addons/utils/BufferGeometryUtils.js");
       if (disposed) return;
 
       const small = window.matchMedia("(max-width: 700px)").matches;
@@ -92,12 +93,11 @@ export default function HeroSymbol() {
         // Passa à frente da haste esquerda (topo) e por trás da haste direita (base).
         pos.setZ(i, pos.getZ(i) + 5.6 * (2 * smooth(-5, 5, y) - 1));
       }
-      diagGeo.computeVertexNormals();
 
       const group = new THREE.Group();
       const meshes = [
         new THREE.Mesh(geo(LEFT), stemMat),
-        new THREE.Mesh(diagGeo, diagMat),
+        new THREE.Mesh(toCreasedNormals(diagGeo, Math.PI / 6), diagMat),
         new THREE.Mesh(geo(RIGHT), stemMat),
       ];
       meshes.forEach((m) => group.add(m));
@@ -176,6 +176,7 @@ export default function HeroSymbol() {
         io.disconnect();
         window.removeEventListener("pointermove", onMove);
         meshes.forEach((m) => m.geometry.dispose());
+        diagGeo.dispose();
         stemMat.dispose();
         diagMat.dispose();
         envTex.dispose();

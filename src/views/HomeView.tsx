@@ -5,13 +5,14 @@ import { ArrowRight, ArrowUpRight } from "@/components/icons";
 import { href, type Locale } from "@/lib/i18n";
 import { getDictionary } from "@/content/dictionary";
 import { visibleProjects } from "@/content/projects";
+import { withOsMedia } from "@/content/os-media";
 import { CaseItem, ContactSection, FaqSection, Founder, Lines, Manifesto, OsBand, Pillars, Process } from "./sections";
 
 export function HomeView({ locale }: { locale: Locale }) {
   const t = getDictionary(locale);
   const h = t.home;
   const clients = visibleProjects.filter((p) => p.kind === "real");
-  const os = visibleProjects.find((p) => p.slug === "nexora-os")!;
+  const os = withOsMedia(visibleProjects.find((p) => p.slug === "nexora-os")!);
 
   return (
     <>
@@ -67,7 +68,6 @@ export function HomeView({ locale }: { locale: Locale }) {
               <span className="label" data-reveal>{h.work.label}</span>
               <h2 id="work" className="h2" data-in><Lines lines={[h.work.title]} /></h2>
             </div>
-            <p className="unique" data-reveal style={{ margin: 0 }}>{t.brand.unique}</p>
           </div>
           <div className="work">
             {clients.map((p) => <CaseItem key={p.slug} p={p} t={t} locale={locale} />)}

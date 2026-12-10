@@ -1,0 +1,7 @@
+{
+  "name": "nexora-os-recorder",
+  "private": true,
+  "type": "module",
+  "scripts": { "setup": "npm install && npx playwright install ffmpeg", "record": "node record.mjs" },
+  "dependencies": { "playwright-core": "^1.58.0" }
+}

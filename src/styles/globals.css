@@ -213,7 +213,7 @@ ul, ol { padding: 0; list-style: none; }
 .lang a[aria-current="true"] { color: var(--fg); background: rgba(242, 239, 234, 0.08); }
 .lang a:hover { color: var(--fg); }
 
-.burger { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--line); }
+.burger { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--line); }
 .burger span { display: block; width: 18px; height: 1.5px; background: var(--fg); transition: transform 0.4s var(--ease); }
 .burger span + span { margin-top: 5px; }
 .burger[aria-expanded="true"] span:first-child { transform: translateY(3.25px) rotate(45deg); }
@@ -262,10 +262,11 @@ html.no-intro .intro { display: none; }
    -------------------------------------------------------------------------- */
 [data-reveal] { opacity: 0; transform: translate3d(0, 28px, 0); transition: opacity 1s var(--ease), transform 1.1s var(--ease); transition-delay: var(--d, 0s); }
 [data-reveal="fade"] { transform: none; }
-[data-reveal="clip"] { opacity: 1; transform: none; clip-path: inset(0 0 100% 0); transition: clip-path 1.3s var(--ease); }
+[data-reveal="clip"] { opacity: 1; transform: none; }
+[data-reveal="clip"] > :first-child { clip-path: inset(0 0 100% 0); transition: clip-path 1.3s var(--ease); }
 [data-reveal].is-in { opacity: 1; transform: none; }
-[data-reveal="clip"].is-in { clip-path: inset(0 0 0 0); }
-.no-js [data-reveal] { opacity: 1; transform: none; clip-path: none; }
+[data-reveal="clip"].is-in > :first-child { clip-path: inset(0 0 0 0); }
+.no-js [data-reveal], .no-js [data-reveal] > :first-child { opacity: 1; transform: none; clip-path: none; }
 
 .line-mask { display: block; overflow: hidden; padding-bottom: 0.06em; margin-bottom: -0.06em; }
 .line-mask > span { display: inline-block; transform: translateY(105%); transition: transform 1.15s var(--ease); transition-delay: var(--d, 0s); }
@@ -397,7 +398,6 @@ html:not(.no-intro) .hero { --intro: 1.25s; }
 .case:hover .case__media img { transform: scale(1); }
 .case__media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(10, 10, 11, 0.55)); pointer-events: none; }
 .case__mw { position: relative; }
-.case__mw[data-reveal="clip"].is-in { clip-path: inset(-20% -20% -20% -20%); }
 .case__phone {
   pointer-events: none; z-index: 2;
   position: absolute; right: 5%; bottom: -8%; width: 22%; min-width: 92px; aspect-ratio: 390 / 844; overflow: hidden;
@@ -669,7 +669,7 @@ html:not(.no-intro) .hero { --intro: 1.25s; }
    -------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
-  [data-reveal], [data-reveal="clip"] { opacity: 1; transform: none; clip-path: none; }
+  [data-reveal], [data-reveal="clip"] > :first-child { opacity: 1; transform: none; clip-path: none; }
   .line-mask > span { transform: none; }
   .statement .w { opacity: 1; }
   .intro { display: none; }
