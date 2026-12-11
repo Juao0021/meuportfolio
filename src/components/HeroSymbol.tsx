@@ -63,6 +63,40 @@ const PLANET_FRAG = /* glsl */ `
   }
 `;
 
+// Partículas em órbita ao redor do N: posição calculada na GPU a partir do tempo.
+const HALO_VERT = /* glsl */ `
+  attribute float aRad; attribute float aAng; attribute float aSpd; attribute float aY; attribute float aSize; attribute float aSeed; attribute float aWarm;
+  uniform float uTime; uniform float uIntro; uniform float uSpread; uniform float uPx;
+  varying float vA; varying float vWarm;
+  void main() {
+    float t = uTime;
+    float ang = aAng + t * aSpd;
+    float rad = aRad * uSpread * (1.0 + (1.0 - uIntro) * 0.9);
+    // sobe devagar e recomeça embaixo, com fade nas pontas
+    float rise = fract(aSeed + t * 0.012 * (0.4 + aSpd));
+    float y = (rise - 0.5) * 150.0 + aY * 0.35 + sin(t * 0.5 + aSeed * 40.0) * 2.5;
+    vec3 pos = vec3(cos(ang) * rad, y, sin(ang) * rad * 0.85);
+    vec4 mv = modelViewMatrix * vec4(pos, 1.0);
+    gl_Position = projectionMatrix * mv;
+    float edge = smoothstep(0.0, 0.14, rise) * (1.0 - smoothstep(0.82, 1.0, rise));
+    float tw = 0.65 + 0.35 * sin(t * (1.2 + aSeed * 3.0) + aSeed * 90.0);
+    vA = edge * tw * uIntro;
+    vWarm = aWarm;
+    gl_PointSize = aSize * uPx * (270.0 / -mv.z);
+  }
+`;
+const HALO_FRAG = /* glsl */ `
+  varying float vA; varying float vWarm;
+  void main() {
+    float d = length(gl_PointCoord - 0.5);
+    float core = smoothstep(0.2, 0.0, d);
+    float a = (pow(smoothstep(0.5, 0.0, d), 1.4) * 0.8 + core * 0.9) * vA;
+    if (a < 0.01) discard;
+    vec3 col = mix(vec3(1.0, 0.93, 0.86), vec3(1.0, 0.42, 0.12), vWarm) * (1.5 + vWarm * 1.2);
+    gl_FragColor = vec4(col * a, a);
+  }
+`;
+
 export default function HeroSymbol() {
   const wrap = useRef<HTMLDivElement>(null);
   const [ready, setReady] = useState(false);
@@ -248,7 +282,31 @@ export default function HeroSymbol() {
       const glowRing2Geo = keep(new THREE.TorusGeometry(42.4, 0.3, 8, 160));
       const glowMat = keep(new THREE.MeshBasicMaterial({ color: new THREE.Color(0xff6a24).multiplyScalar(2.2) }));
 
-      type Rig = { root: InstanceType<typeof THREE.Group>; symbol: InstanceType<typeof THREE.Group>; orbit: InstanceType<typeof THREE.Group>; orb: InstanceType<typeof THREE.Mesh>; moon: InstanceType<typeof THREE.Mesh> };
+      // Partículas ao redor do símbolo
+      const HN = small ? 600 : 1500;
+      const hAttr = (n: number) => new Float32Array(n);
+      const aRad = hAttr(HN), aAng = hAttr(HN), aSpd = hAttr(HN), aY = hAttr(HN), aSize = hAttr(HN), aSeed = hAttr(HN), aWarm = hAttr(HN);
+      for (let i = 0; i < HN; i++) {
+        const r1 = hash(i, 11), r2 = hash(i, 12), r3 = hash(i, 13), r4 = hash(i, 14), r5 = hash(i, 15);
+        aRad[i] = 34 + Math.pow(r1, 1.4) * 58;               // mais perto do N que longe
+        aAng[i] = r2 * Math.PI * 2;
+        aSpd[i] = (0.05 + r3 * 0.16) * (r4 < 0.5 ? 1 : -1) * (60 / aRad[i]);
+        aY[i] = (r5 - 0.5) * 120;
+        aSize[i] = 2.2 + Math.pow(hash(i, 16), 2.4) * 6.5;
+        aSeed[i] = hash(i, 17);
+        aWarm[i] = hash(i, 18) < 0.55 ? 1 : 0;
+      }
+      const haloGeo = keep(new THREE.BufferGeometry());
+      haloGeo.setAttribute("position", new THREE.BufferAttribute(new Float32Array(HN * 3), 3));
+      (["aRad", "aAng", "aSpd", "aY", "aSize", "aSeed", "aWarm"] as const).forEach((k, idx) =>
+        haloGeo.setAttribute(k, new THREE.BufferAttribute([aRad, aAng, aSpd, aY, aSize, aSeed, aWarm][idx], 1)));
+      const haloMat = keep(new THREE.ShaderMaterial({
+        vertexShader: HALO_VERT, fragmentShader: HALO_FRAG,
+        uniforms: { uTime: { value: 0 }, uIntro: { value: 0 }, uSpread: { value: 1 }, uPx: { value: renderer.getPixelRatio() } },
+        transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+      }));
+
+      type Rig = { halo: InstanceType<typeof THREE.Points>; root: InstanceType<typeof THREE.Group>; symbol: InstanceType<typeof THREE.Group>; orbit: InstanceType<typeof THREE.Group>; orb: InstanceType<typeof THREE.Mesh>; moon: InstanceType<typeof THREE.Mesh> };
       const buildRig = (): Rig => {
         const root = new THREE.Group();
         const symbol = new THREE.Group();
@@ -271,8 +329,11 @@ export default function HeroSymbol() {
         const g2 = new THREE.Mesh(glowRing2Geo, glowMat);
         g2.rotation.x = Math.PI / 2;
         g2.position.y = 6.4;
-        root.add(symbol, orbit, p1, p2, g1, g2);
-        return { root, symbol, orbit, orb, moon };
+        const halo = new THREE.Points(haloGeo, haloMat);
+        halo.position.copy(target);
+        halo.frustumCulled = false;
+        root.add(symbol, orbit, halo, p1, p2, g1, g2);
+        return { halo, root, symbol, orbit, orb, moon };
       };
       const rig = buildRig();
       const mirror = buildRig();
@@ -411,6 +472,8 @@ export default function HeroSymbol() {
         r.symbol.position.y = target.y + Math.sin(t * 0.7) * 1.4;
         r.symbol.scale.setScalar((0.86 + intro * 0.14) * 1.12);
         r.orbit.rotation.z = -0.32 + t * 0.05;
+        r.halo.rotation.set(-0.2 + mouse.y * 0.08, mouse.x * 0.18, -0.14);
+        r.halo.position.y = target.y + Math.sin(t * 0.7) * 1.4;
         const a = t * 0.42;
         r.orb.position.set(Math.cos(a) * 52, Math.sin(a) * 52, 0);
         r.moon.position.set(Math.cos(a + 2.6) * 52, Math.sin(a + 2.6) * 52, 0);
@@ -424,6 +487,9 @@ export default function HeroSymbol() {
         mouse.x += (mouse.tx - mouse.x) * 0.04;
         mouse.y += (mouse.ty - mouse.y) * 0.04;
         const scroll = Math.min(1, window.scrollY / Math.max(1, window.innerHeight));
+        haloMat.uniforms.uTime.value = t;
+        haloMat.uniforms.uIntro.value = intro;
+        haloMat.uniforms.uSpread.value = 1 + scroll * 0.5;
         apply(rig, t, intro, scroll);
         apply(mirror, t, intro, scroll);
         camera.position.set(mouse.x * 14, baseY - mouse.y * 6 + scroll * 26, baseZ + (1 - intro) * 40);
