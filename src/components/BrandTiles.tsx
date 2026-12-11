@@ -1,4 +1,4 @@
-import { MARK_PATHS } from "./Logo";
+import { N_PATH } from "./Logo";
 import type { Dictionary } from "@/content/dictionary";
 
 /** Faixa de quatro quadros da identidade (abaixo do hero). Tudo vetorial, exceto o close do símbolo 3D. */
@@ -68,10 +68,9 @@ function MonogramConstruction() {
         <line x1="90" y1="30" x2="310" y2="250" />
         <line x1="90" y1="250" x2="310" y2="30" />
       </g>
-      <g transform="translate(136 62) scale(2)" fill="none" stroke="#f2efea" strokeWidth=".85" strokeLinejoin="round">
-        <path d={MARK_PATHS.left} />
-        <path d={MARK_PATHS.diagonal} />
-        <path d={MARK_PATHS.right} />
+      <g transform="translate(126.4 52) scale(2.3)" fill="none" strokeLinejoin="round">
+        <path d={N_PATH} stroke="#f2efea" strokeWidth="2.6" />
+        <path d={N_PATH} stroke="#08080a" strokeWidth="1.9" />
       </g>
       <g fill="#ff6b2c">
         <circle cx="150" cy="104" r="1.8" />

@@ -4,7 +4,7 @@ import { fontVars } from "@/lib/fonts";
 import { Nav } from "./Nav";
 import { Footer } from "./Footer";
 import { Experience } from "./Experience";
-import { MARK_PATHS } from "./Logo";
+import { N_PATH } from "./Logo";
 import { SITE_URL, type Locale } from "@/lib/i18n";
 import { CONTACT } from "@/lib/contact";
 import { getDictionary } from "@/content/dictionary";
@@ -39,9 +39,8 @@ export function RootShell({ locale, children }: { locale: Locale; children: Reac
         <a className="skip" href="#conteudo">{t.a11y.skip}</a>
         <div className="intro" aria-hidden="true">
           <svg viewBox="0 0 64 64">
-            <path d={MARK_PATHS.left} fill="#d9d5ce" stroke="#d9d5ce" strokeWidth="0.6" />
-            <path d={MARK_PATHS.diagonal} fill="#ff6b2c" stroke="#ff6b2c" strokeWidth="0.6" />
-            <path d={MARK_PATHS.right} fill="#d9d5ce" stroke="#d9d5ce" strokeWidth="0.6" />
+            <path d={N_PATH} pathLength={1} fill="none" stroke="#e9e6e1" strokeWidth="3" strokeLinejoin="round" />
+            <path d={N_PATH} pathLength={1} fill="none" stroke="#ff5a14" strokeWidth="1.2" strokeLinejoin="round" />
           </svg>
           <span className="intro__line" />
         </div>

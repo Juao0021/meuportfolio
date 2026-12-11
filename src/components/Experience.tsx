@@ -14,8 +14,17 @@ export function Experience() {
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) return;
-    const lenis = new Lenis({ duration: 1.15, smoothWheel: true, anchors: { offset: -90 } });
+    // Inércia longa e macia: a página "desliza" e desacelera devagar.
+    const lenis = new Lenis({ lerp: 0.072, wheelMultiplier: 0.9, touchMultiplier: 1.15, smoothWheel: true, anchors: { offset: -90, duration: 1.6 } });
     lenisRef.current = lenis;
+    // Parallax suave do texto do hero enquanto a página sobe.
+    const onScroll = ({ scroll }: { scroll: number }) => {
+      const hero = document.querySelector<HTMLElement>(".hero__content");
+      if (!hero) return;
+      const p = Math.min(1, Math.max(0, scroll / (window.innerHeight * 0.9)));
+      hero.style.setProperty("--hp", p.toFixed(4));
+    };
+    lenis.on("scroll", onScroll);
     let raf = 0;
     const loop = (time: number) => {
       lenis.raf(time);
@@ -24,6 +33,7 @@ export function Experience() {
     raf = requestAnimationFrame(loop);
     return () => {
       cancelAnimationFrame(raf);
+      lenis.off("scroll", onScroll);
       lenis.destroy();
       lenisRef.current = null;
     };
@@ -54,7 +64,7 @@ export function Experience() {
           }
         }
       },
-      { rootMargin: "0px 0px -12% 0px", threshold: 0.08 },
+      { rootMargin: "0px 0px -6% 0px", threshold: 0.04 },
     );
     els.forEach((el) => io.observe(el));
     return () => io.disconnect();

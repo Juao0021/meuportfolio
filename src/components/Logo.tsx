@@ -1,33 +1,35 @@
-/** Monograma NEXORA: N angular entrelaçado (diagonal passa sobre a haste esquerda e sob a direita). */
-export const MARK_PATHS = {
-  left: "M7 59V12l10-7v54z",
-  diagonal: "M7 14h12l38 45H45z",
-  right: "M43 5h10v48l-10 7z",
-} as const;
+import { N_PATH } from "@/lib/nmark";
 
+export { N_PATH };
+
+/**
+ * Monograma NEXORA: o N em fita com cantos arredondados — cromo por fora,
+ * brasa laranja na metade interna do traço (como as faces internas do símbolo 3D).
+ */
 export function Mark({ id, className = "brand__mark", title }: { id: string; className?: string; title?: string }) {
   const m = `nx-m-${id}`;
   const e = `nx-e-${id}`;
+  const c = `nx-c-${id}`;
   return (
     <svg className={className} viewBox="0 0 64 64" role={title ? "img" : undefined} aria-hidden={title ? undefined : true} aria-label={title}>
       <defs>
-        <linearGradient id={m} x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stopColor="#f4f1ec" />
-          <stop offset=".5" stopColor="#c9c5be" />
-          <stop offset=".51" stopColor="#8f8b85" />
-          <stop offset="1" stopColor="#5d5a56" />
+        <linearGradient id={m} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#f6f4f0" />
+          <stop offset=".45" stopColor="#bdbac4" />
+          <stop offset=".55" stopColor="#77747e" />
+          <stop offset="1" stopColor="#e2dfe6" />
         </linearGradient>
         <linearGradient id={e} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#ff9a5c" />
-          <stop offset=".6" stopColor="#e8571f" />
-          <stop offset="1" stopColor="#a83d12" />
+          <stop offset="0" stopColor="#ffa063" />
+          <stop offset=".55" stopColor="#ff5a14" />
+          <stop offset="1" stopColor="#c23f0c" />
         </linearGradient>
+        <clipPath id={c}>
+          <path d={N_PATH} />
+        </clipPath>
       </defs>
-      <g stroke="var(--logo-gap, #0a0a0b)" strokeWidth="2.4" strokeLinejoin="miter" paintOrder="stroke">
-        <path d={MARK_PATHS.left} fill={`url(#${m})`} />
-        <path d={MARK_PATHS.diagonal} fill={`url(#${e})`} />
-        <path d={MARK_PATHS.right} fill={`url(#${m})`} />
-      </g>
+      <path d={N_PATH} fill="none" stroke={`url(#${m})`} strokeWidth="6" strokeLinejoin="round" />
+      <path d={N_PATH} fill="none" stroke={`url(#${e})`} strokeWidth="6" strokeLinejoin="round" clipPath={`url(#${c})`} />
     </svg>
   );
 }

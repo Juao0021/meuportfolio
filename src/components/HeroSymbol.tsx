@@ -3,24 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Mark } from "./Logo";
 
-type V2 = [number, number];
-
-// Mesma geometria do monograma 2D (viewBox 64), convertida para o espaço 3D (y para cima, centralizado).
-const toV = ([x, y]: V2): V2 => [x - 32, 32 - y];
-const LEFT: V2[] = [[7, 59], [7, 12], [17, 5], [17, 59]];
-const RIGHT: V2[] = [[43, 5], [53, 5], [53, 53], [43, 60]];
-
-const lerp = (a: V2, b: V2, t: number): V2 => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
-
-/** Diagonal subdividida ao longo do comprimento para poder "entrelaçar" em profundidade. */
-function diagonalPoints(n = 28): V2[] {
-  const a: V2 = [7, 14], b: V2 = [19, 14], c: V2 = [57, 59], d: V2 = [45, 59];
-  const right: V2[] = [], left: V2[] = [];
-  for (let i = 0; i <= n; i++) right.push(lerp(b, c, i / n));
-  for (let i = 0; i <= n; i++) left.push(lerp(d, a, i / n));
-  return [a, ...right, ...left.slice(0, -1)];
-}
-
 const smooth = (e0: number, e1: number, x: number) => {
   const t = Math.min(1, Math.max(0, (x - e0) / (e1 - e0)));
   return t * t * (3 - 2 * t);
@@ -71,11 +53,12 @@ const PLANET_FRAG = /* glsl */ `
     vec3 p = normalize(vP) * 3.2;
     float t = fbm(p);
     float craters = smoothstep(0.62, 0.7, fbm(p * 2.3 + 4.0));
-    float albedo = 0.16 + t * 0.32 - craters * 0.08;
+    float albedo = 0.3 + t * 0.34 - craters * 0.05;
     float d = max(dot(normalize(vN), normalize(uLight)), 0.0);
     float rim = pow(1.0 - max(dot(normalize(vN), vec3(0.0, 0.0, 1.0)), 0.0), 3.0);
-    vec3 col = vec3(albedo) * (0.07 + d * 1.25);
-    col += vec3(1.0, 0.5, 0.25) * rim * d * 0.35;
+    vec3 col = vec3(albedo) * (0.02 + pow(d, 1.5) * 1.45);
+    col += vec3(1.0, 0.92, 0.85) * rim * d * 0.25;
+    col = min(col, vec3(0.82));
     gl_FragColor = vec4(col, 1.0);
   }
 `;
@@ -107,7 +90,7 @@ export default function HeroSymbol() {
       if (disposed) return;
 
       const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, small ? 1.5 : 1.75));
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, small ? 1.5 : 1.4));
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
       renderer.toneMappingExposure = 1.0;
       el.appendChild(renderer.domElement);
@@ -122,24 +105,28 @@ export default function HeroSymbol() {
 
       // Ambiente próprio: estúdio escuro com faixas de luz brancas e laranja (reflexos do metal).
       const envScene = new THREE.Scene();
-      envScene.background = new THREE.Color(0x15151a);
+      envScene.background = new THREE.Color(0x1c1c22);
       const panel = (color: number, w: number, h: number, pos: [number, number, number], rot: [number, number, number]) => {
         const m = new THREE.Mesh(keep(new THREE.PlaneGeometry(w, h)), keep(new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide })));
         m.position.set(...pos);
         m.rotation.set(...rot);
         envScene.add(m);
       };
-      panel(0xffffff, 12, 2.2, [0, 9, 2], [Math.PI / 2, 0, 0]);
-      panel(0xb8b8c0, 2, 10, [-10, 1, 3], [0, Math.PI / 2, 0]);
-      panel(0x4a4a54, 16, 12, [-11, 0, 6], [0, Math.PI / 2, 0]);
-      panel(0xff6a24, 10, 0.5, [-10.5, -3, 4], [0, Math.PI / 2, 0]);
-      panel(0xff6a24, 2.4, 12, [10, -1, -2], [0, -Math.PI / 2, 0]);
-      panel(0xff4d12, 14, 1.4, [0, -8, -4], [-Math.PI / 2, 0, 0]);
-      panel(0x8a8a92, 8, 3, [0, 2, -10], [0, 0, 0]);
-      panel(0x2c2c33, 34, 18, [0, 3, 12], [0, Math.PI, 0]);
-      panel(0x8c8c96, 22, 1.2, [0, 2, 11.5], [0.3, Math.PI, 0]);
-      panel(0xf0f0f6, 0.8, 20, [-6, 0, 11.4], [0, Math.PI, 0]);
-      panel(0xff7a3a, 6, 0.6, [1, -4, 9], [0, Math.PI, 0]);
+      panel(0xffffff, 26, 5, [0, 10, 0], [Math.PI / 2, 0, 0]);
+      panel(0xe8e8f0, 1.6, 16, [-11, 2, 2], [0, Math.PI / 2, 0]);
+      panel(0x5c5c66, 18, 14, [-11.5, 0, -4], [0, Math.PI / 2, 0]);
+      panel(0x9a9aa4, 1.2, 16, [11, 1, 4], [0, -Math.PI / 2, 0]);
+      panel(0xff6a24, 2.4, 14, [11, -1, -3], [0, -Math.PI / 2, 0]);
+      panel(0xff4d12, 18, 2, [0, -8, 0], [-Math.PI / 2, 0, 0]);
+      panel(0x5a5a64, 34, 16, [0, 2, 12], [0, Math.PI, 0]);
+      panel(0xcfcfd8, 30, 0.7, [0, 3.2, 11.6], [0, Math.PI, 0]);
+      panel(0x8c8c96, 30, 0.5, [0, 0.4, 11.6], [0, Math.PI, 0]);
+      panel(0xffffff, 0.6, 20, [5, 0, 11.4], [0, Math.PI, 0]);
+      panel(0xffffff, 30, 2.2, [0, -1.5, 11.5], [-0.15, Math.PI, 0]);
+      panel(0xd8d8e0, 26, 1.4, [0, 5, 11.6], [0.2, Math.PI, 0]);
+      panel(0xffffff, 1, 20, [-7, 0, 11.4], [0, Math.PI, 0]);
+      panel(0xff7a3a, 10, 0.8, [2, -4.5, 11], [0, Math.PI, 0]);
+      panel(0x8a8a94, 10, 4, [0, 3, -11], [0, 0, 0]);
       const pmrem = new THREE.PMREMGenerator(renderer);
       const envTex = pmrem.fromScene(envScene, 0.02).texture;
       scene.environment = envTex;
@@ -147,39 +134,111 @@ export default function HeroSymbol() {
       const camera = new THREE.PerspectiveCamera(30, 1, 1, 3000);
       const target = new THREE.Vector3(0, 48, 0);
 
-      // ---------- Símbolo: faces em cromo escuro, laterais em brasa ----------
-      const shapeOf = (pts: V2[]) => {
-        const s = new THREE.Shape();
-        pts.map(toV).forEach(([x, y], i) => (i ? s.lineTo(x, y) : s.moveTo(x, y)));
-        s.closePath();
-        return s;
+      // ---------- Símbolo: fita plana dobrada em N ----------
+      // Uma tira (laranja de um lado, cromo do outro) sobe na haste esquerda, dobra sobre si
+      // e desce na diagonal mostrando o verso cromado, dobra de novo e sobe na haste direita.
+      const LX = 24, LH = 26, WS = 19, FR = 4.6;
+      const uB = new THREE.Vector2(2 * LX, -2 * LH).normalize();
+      const c1 = new THREE.Vector2(0, 1).add(uB).normalize();
+      const m1 = new THREE.Vector2(-c1.y, c1.x);
+      type Fold = { o: InstanceType<typeof THREE.Vector2>; c: InstanceType<typeof THREE.Vector2>; m: InstanceType<typeof THREE.Vector2>; r: number; sg: number };
+      const wrap = (f: Fold, x: number, y: number, z: number, beyond: boolean): [number, number, number] => {
+        const dx = x - f.o.x, dy = y - f.o.y;
+        const a = dx * f.c.x + dy * f.c.y;
+        const b = dx * f.m.x + dy * f.m.y;
+        if (!beyond && b <= 0) return [x, y, z];
+        if (!beyond && b < Math.PI * f.r) {
+          const px = f.o.x + a * f.c.x + f.r * Math.sin(b / f.r) * f.m.x;
+          const py = f.o.y + a * f.c.y + f.r * Math.sin(b / f.r) * f.m.y;
+          return [px, py, f.sg * (f.r - f.r * Math.cos(b / f.r))];
+        }
+        // rotação de 180° em torno do eixo da dobra
+        const bb = Math.PI * f.r - b;
+        return [f.o.x + a * f.c.x + bb * f.m.x, f.o.y + a * f.c.y + bb * f.m.y, f.sg * 2 * f.r - z];
       };
-      const extrude = { depth: 8, bevelEnabled: true, bevelThickness: 0.5, bevelSize: 0.4, bevelSegments: 2, curveSegments: 1 };
-      const geo = (pts: V2[]) => {
-        const g = new THREE.ExtrudeGeometry(shapeOf(pts), extrude);
-        g.translate(0, 0, -extrude.depth / 2);
+      const F1: Fold = { o: new THREE.Vector2(-LX, LH - 2), c: c1, m: m1, r: FR, sg: 1 };
+      // ponto da segunda dobra, no papel: onde a diagonal dobrada chega em x = +LX
+      const worldX = (py: number) => wrap(F1, -LX, py, 0, true)[0];
+      const y0 = 60, y1 = 120;
+      const pyStar = y0 + ((LX - worldX(y0)) * (y1 - y0)) / (worldX(y1) - worldX(y0));
+      const F2: Fold = { o: new THREE.Vector2(-LX, pyStar), c: c1, m: m1, r: FR, sg: 1 };
+      const bOf = (fd: Fold, x: number, y: number) => (x - fd.o.x) * fd.m.x + (y - fd.o.y) * fd.m.y;
+      // terceira dobra: no topo da haste direita a fita volta por trás, em diagonal
+      const uD = new THREE.Vector2(-2 * LX, -2 * LH).normalize();
+      const c3 = new THREE.Vector2(0, 1).add(uD).normalize();
+      const m3 = new THREE.Vector2(-c3.y, c3.x);
+      if (m3.y < 0) m3.negate();
+      const y3 = pyStar + (Math.PI * FR) / m1.y + 2 * LH - 3;
+      const F3: Fold = { o: new THREE.Vector2(-LX, y3), c: c3, m: m3, r: FR, sg: -1 };
+      const fold = (x: number, y: number): [number, number, number] => {
+        if (bOf(F1, x, y) < Math.PI * F1.r) return wrap(F1, x, y, 0, false);
+        if (bOf(F2, x, y) < Math.PI * F2.r) {
+          const p2 = wrap(F2, x, y, 0, false);
+          return wrap(F1, p2[0], p2[1], p2[2], true);
+        }
+        const p3 = wrap(F3, x, y, 0, false);
+        const p2 = wrap(F2, p3[0], p3[1], p3[2], true);
+        return wrap(F1, p2[0], p2[1], p2[2], true);
+      };
+      const yEnd = y3 + (Math.PI * FR) / m3.y + 34;
+      const ribbonGeo = (() => {
+        const ACROSS = 8, ALONG = small ? 520 : 900;
+        const y = (k: number) => -LH + ((yEnd + LH) * k) / ALONG;
+        const pos: number[] = [], uv: number[] = [], idx: number[] = [];
+        for (let k = 0; k <= ALONG; k++) {
+          for (let q = 0; q <= ACROSS; q++) {
+            const x = -LX - WS / 2 + (WS * q) / ACROSS;
+            pos.push(...fold(x, y(k)));
+            uv.push(q / ACROSS, k / ALONG);
+          }
+        }
+        for (let k = 0; k < ALONG; k++) {
+          for (let q = 0; q < ACROSS; q++) {
+            const a = k * (ACROSS + 1) + q, b = a + 1, c = a + ACROSS + 1, d = c + 1;
+            idx.push(a, b, c, b, d, c);
+          }
+        }
+        const g = new THREE.BufferGeometry();
+        g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+        g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
+        g.setIndex(idx);
+        g.computeVertexNormals();
+        g.computeBoundingBox();
+        const ctr = new THREE.Vector3();
+        g.boundingBox!.getCenter(ctr);
+        g.translate(-ctr.x, -ctr.y, -ctr.z);
         return keep(g);
-      };
-      const faceMat = keep(new THREE.MeshPhysicalMaterial({ color: 0x5c5c66, metalness: 1, roughness: 0.2, clearcoat: 1, clearcoatRoughness: 0.05, envMapIntensity: 5 }));
-      const sideMat = keep(new THREE.MeshStandardMaterial({ color: 0x1a0a03, metalness: 0.4, roughness: 0.35, emissive: new THREE.Color(0xff5a14), emissiveIntensity: 2.1 }));
-
-      const diagGeo = geo(diagonalPoints());
-      const pos = diagGeo.attributes.position;
-      for (let i = 0; i < pos.count; i++) {
-        const y = pos.getY(i);
-        pos.setZ(i, pos.getZ(i) + 7 * (2 * smooth(-6, 6, y) - 1));
+      })();
+      const chromeMat = keep(new THREE.MeshPhysicalMaterial({ color: 0xb4b4be, metalness: 1, roughness: 0.09, clearcoat: 1, clearcoatRoughness: 0.03, envMapIntensity: 2.4, side: THREE.BackSide }));
+      const total = yEnd + LH;
+      const vf1 = (LH - 2 + LH + (Math.PI * FR) / (2 * m1.y)) / total;
+      const vf2 = (pyStar + LH + (Math.PI * FR) / (2 * m1.y)) / total;
+      const ec = document.createElement("canvas");
+      ec.width = 8;
+      ec.height = 512;
+      const e2d = ec.getContext("2d")!;
+      for (let py = 0; py < 512; py++) {
+        const v = 1 - py / 511;
+        const g = (c: number, wd: number) => Math.exp(-(((v - c) / wd) ** 2));
+        const k = Math.min(1, 0.16 + 0.95 * g(vf1, 0.13) + 0.95 * g(vf2, 0.13) + 0.25 * g(vf1, 0.35) + 0.25 * g(vf2, 0.35));
+        for (let px = 0; px < 8; px++) {
+          const across = 1 - Math.abs(px / 7 - 0.5) * 0.7;
+          const l = Math.round(255 * k * across);
+          e2d.fillStyle = `rgb(${l},${l},${l})`;
+          e2d.fillRect(px, py, 1, 1);
+        }
       }
-      diagGeo.computeVertexNormals();
-      const leftGeo = geo(LEFT);
-      const rightGeo = geo(RIGHT);
+      const emberTex = keep(new THREE.CanvasTexture(ec));
+      emberTex.colorSpace = THREE.SRGBColorSpace;
+      const emberMat = keep(new THREE.MeshPhysicalMaterial({ color: 0x8a2a08, metalness: 0.7, roughness: 0.22, clearcoat: 1, clearcoatRoughness: 0.06, emissive: new THREE.Color(0xff4208), emissiveIntensity: 1.7, emissiveMap: emberTex, envMapIntensity: 2, side: THREE.FrontSide }));
 
       // Anel orbital e esferas
-      const ringGeo = keep(new THREE.TorusGeometry(52, 0.32, 12, 220));
-      const ringMat = keep(new THREE.MeshStandardMaterial({ color: 0x3a3a40, metalness: 1, roughness: 0.25, emissive: new THREE.Color(0xff6a24), emissiveIntensity: 0.25 }));
+      const ringGeo = keep(new THREE.TorusGeometry(52, 0.36, 12, 220));
+      const ringMat = keep(new THREE.MeshStandardMaterial({ color: 0xc8c8d0, metalness: 1, roughness: 0.18, envMapIntensity: 2.5, emissive: new THREE.Color(0xff6a24), emissiveIntensity: 0.12 }));
       const orbGeo = keep(new THREE.SphereGeometry(3.6, 40, 24));
       const orbMat = keep(new THREE.MeshPhysicalMaterial({ color: 0xff6a24, metalness: 0.3, roughness: 0.12, clearcoat: 1, emissive: new THREE.Color(0xff5a14), emissiveIntensity: 0.55 }));
       const moonGeo = keep(new THREE.SphereGeometry(1.8, 24, 16));
-      const moonMat = keep(new THREE.MeshStandardMaterial({ color: 0x222226, metalness: 0.8, roughness: 0.3 }));
+      const moonMat = keep(new THREE.MeshStandardMaterial({ color: 0x1a1a1d, metalness: 0.5, roughness: 0.55, envMapIntensity: 0.4 }));
 
       // Plataforma
       const platGeo = keep(new THREE.CylinderGeometry(50, 52, 4, 96));
@@ -193,7 +252,7 @@ export default function HeroSymbol() {
       const buildRig = (): Rig => {
         const root = new THREE.Group();
         const symbol = new THREE.Group();
-        symbol.add(new THREE.Mesh(leftGeo, [faceMat, sideMat]), new THREE.Mesh(diagGeo, [faceMat, sideMat]), new THREE.Mesh(rightGeo, [faceMat, sideMat]));
+        symbol.add(new THREE.Mesh(ribbonGeo, emberMat), new THREE.Mesh(ribbonGeo, chromeMat));
         symbol.position.copy(target);
         const orbit = new THREE.Group();
         orbit.position.copy(target);
@@ -274,7 +333,7 @@ export default function HeroSymbol() {
       // ---------- Planeta ----------
       const planet = new THREE.Mesh(
         keep(new THREE.SphereGeometry(330, small ? 64 : 112, small ? 48 : 80)),
-        keep(new THREE.ShaderMaterial({ vertexShader: PLANET_VERT, fragmentShader: PLANET_FRAG, uniforms: { uLight: { value: new THREE.Vector3(1, 0.35, 0.25) } } })),
+        keep(new THREE.ShaderMaterial({ vertexShader: PLANET_VERT, fragmentShader: PLANET_FRAG, uniforms: { uLight: { value: new THREE.Vector3(1, 0.1, 0.42) } } })),
       );
       planet.position.set(330, 380, -1150);
       scene.add(planet);
@@ -295,8 +354,8 @@ export default function HeroSymbol() {
       // ---------- Luzes ----------
       const key = new THREE.DirectionalLight(0xffffff, 1.6);
       key.position.set(-120, 200, 180);
-      const rim = new THREE.DirectionalLight(0xff7a3a, 4.5);
-      rim.position.set(220, 60, -160);
+      const rim = new THREE.DirectionalLight(0xe4e6f0, 2.6);
+      rim.position.set(320, 160, -120);
       const fire = new THREE.PointLight(0xff6a24, 500, 420, 1.7);
       fire.position.set(0, 26, 60);
       const sky = new THREE.HemisphereLight(0x30303a, 0x000000, 0.6);
@@ -346,10 +405,11 @@ export default function HeroSymbol() {
 
       const ease = (t: number) => 1 - Math.pow(1 - Math.min(1, Math.max(0, t)), 4);
       const apply = (r: Rig, t: number, intro: number, scroll: number) => {
-        r.symbol.rotation.y = -0.62 + (1 - intro) * -1.1 + Math.sin(t * 0.28) * 0.28 + mouse.x * 0.35 + scroll * 0.8;
-        r.symbol.rotation.x = Math.sin(t * 0.21) * 0.05 + mouse.y * 0.12;
+        r.symbol.rotation.y = 0.5 + (1 - intro) * -1.1 + Math.sin(t * 0.28) * 0.14 + mouse.x * 0.24 + scroll * 0.8;
+        r.symbol.rotation.x = -0.22 + Math.sin(t * 0.21) * 0.05 + mouse.y * 0.1;
+        r.symbol.rotation.z = -0.14;
         r.symbol.position.y = target.y + Math.sin(t * 0.7) * 1.4;
-        r.symbol.scale.setScalar(0.86 + intro * 0.14);
+        r.symbol.scale.setScalar((0.86 + intro * 0.14) * 1.12);
         r.orbit.rotation.z = -0.32 + t * 0.05;
         const a = t * 0.42;
         r.orb.position.set(Math.cos(a) * 52, Math.sin(a) * 52, 0);
