@@ -66,16 +66,21 @@ const PLANET_FRAG = /* glsl */ `
 // Partículas em órbita ao redor do N: posição calculada na GPU a partir do tempo.
 const HALO_VERT = /* glsl */ `
   attribute float aRad; attribute float aAng; attribute float aSpd; attribute float aY; attribute float aSize; attribute float aSeed; attribute float aWarm;
-  uniform float uTime; uniform float uIntro; uniform float uSpread; uniform float uPx;
+  uniform float uTime; uniform float uIntro; uniform float uSpread; uniform float uPx; uniform vec3 uM; uniform float uPush; uniform float uBurst;
   varying float vA; varying float vWarm;
   void main() {
     float t = uTime;
     float ang = aAng + t * aSpd;
     float rad = aRad * uSpread * (1.0 + (1.0 - uIntro) * 0.9);
     // sobe devagar e recomeça embaixo, com fade nas pontas
-    float rise = fract(aSeed + t * 0.012 * (0.4 + aSpd));
+    float rise = fract(aSeed + t * 0.04 * (0.5 + abs(aSpd) * 3.0));
     float y = (rise - 0.5) * 150.0 + aY * 0.35 + sin(t * 0.5 + aSeed * 40.0) * 2.5;
     vec3 pos = vec3(cos(ang) * rad, y, sin(ang) * rad * 0.85);
+    // o ponteiro empurra as partículas; o clique faz uma onda que as espalha e volta
+    vec3 dm = pos - uM;
+    float dd = length(dm);
+    pos += normalize(dm + 0.001) * smoothstep(58.0, 0.0, dd) * 30.0 * uPush;
+    pos += normalize(pos + 0.001) * uBurst * (16.0 + aSeed * 46.0);
     vec4 mv = modelViewMatrix * vec4(pos, 1.0);
     gl_Position = projectionMatrix * mv;
     float edge = smoothstep(0.0, 0.14, rise) * (1.0 - smoothstep(0.82, 1.0, rise));
@@ -290,7 +295,7 @@ export default function HeroSymbol() {
         const r1 = hash(i, 11), r2 = hash(i, 12), r3 = hash(i, 13), r4 = hash(i, 14), r5 = hash(i, 15);
         aRad[i] = 34 + Math.pow(r1, 1.4) * 58;               // mais perto do N que longe
         aAng[i] = r2 * Math.PI * 2;
-        aSpd[i] = (0.05 + r3 * 0.16) * (r4 < 0.5 ? 1 : -1) * (60 / aRad[i]);
+        aSpd[i] = (0.16 + r3 * 0.44) * (r4 < 0.5 ? 1 : -1) * (60 / aRad[i]);
         aY[i] = (r5 - 0.5) * 120;
         aSize[i] = 2.2 + Math.pow(hash(i, 16), 2.4) * 6.5;
         aSeed[i] = hash(i, 17);
@@ -302,7 +307,7 @@ export default function HeroSymbol() {
         haloGeo.setAttribute(k, new THREE.BufferAttribute([aRad, aAng, aSpd, aY, aSize, aSeed, aWarm][idx], 1)));
       const haloMat = keep(new THREE.ShaderMaterial({
         vertexShader: HALO_VERT, fragmentShader: HALO_FRAG,
-        uniforms: { uTime: { value: 0 }, uIntro: { value: 0 }, uSpread: { value: 1 }, uPx: { value: renderer.getPixelRatio() } },
+        uniforms: { uTime: { value: 0 }, uIntro: { value: 0 }, uSpread: { value: 1 }, uPx: { value: renderer.getPixelRatio() }, uM: { value: new THREE.Vector3(999, 999, 999) }, uPush: { value: 0 }, uBurst: { value: 0 } },
         transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
       }));
 
@@ -453,11 +458,21 @@ export default function HeroSymbol() {
       ro.observe(el);
       resize();
 
-      const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
+      const mouse = { x: 0, y: 0, tx: 0, ty: 0, cx: -1, cy: -1, seen: false };
+      let burst = 0;
       const onMove = (e: PointerEvent) => {
         mouse.tx = (e.clientX / window.innerWidth) * 2 - 1;
         mouse.ty = (e.clientY / window.innerHeight) * 2 - 1;
+        mouse.cx = e.clientX;
+        mouse.cy = e.clientY;
+        mouse.seen = true;
       };
+      const onDown = (e: PointerEvent) => {
+        if (window.scrollY > window.innerHeight * 0.85) return;
+        if ((e.target as Element | null)?.closest?.("a, button, input, textarea, select, summary")) return;
+        burst = 1;
+      };
+      window.addEventListener("pointerdown", onDown, { passive: true });
       window.addEventListener("pointermove", onMove, { passive: true });
 
       let visible = true;
@@ -479,6 +494,11 @@ export default function HeroSymbol() {
         r.moon.position.set(Math.cos(a + 2.6) * 52, Math.sin(a + 2.6) * 52, 0);
       };
 
+      const ray = new THREE.Raycaster();
+      const plane = new THREE.Plane(new THREE.Vector3(0, 0, 1), -target.z);
+      const hit = new THREE.Vector3();
+      const ndc = new THREE.Vector2();
+
       const start = performance.now();
       let raf = 0;
       function draw(now: number) {
@@ -487,6 +507,21 @@ export default function HeroSymbol() {
         mouse.x += (mouse.tx - mouse.x) * 0.04;
         mouse.y += (mouse.ty - mouse.y) * 0.04;
         const scroll = Math.min(1, window.scrollY / Math.max(1, window.innerHeight));
+        // ponto do mouse no plano do N (em coordenadas locais das partículas)
+        const rc = (el as HTMLDivElement).getBoundingClientRect();
+        const inside = mouse.seen && mouse.cy >= rc.top && mouse.cy <= rc.bottom;
+        haloMat.uniforms.uPush.value += ((inside ? 1 : 0) - haloMat.uniforms.uPush.value) * 0.08;
+        if (inside) {
+          ndc.set(((mouse.cx - rc.left) / rc.width) * 2 - 1, -((mouse.cy - rc.top) / rc.height) * 2 + 1);
+          ray.setFromCamera(ndc, camera);
+          if (ray.ray.intersectPlane(plane, hit)) {
+            rig.halo.updateWorldMatrix(true, false);
+            rig.halo.worldToLocal(hit);
+            haloMat.uniforms.uM.value.lerp(hit, 0.25);
+          }
+        }
+        if (burst > 0) burst = Math.max(0, burst - 0.016 / 1.5);
+        haloMat.uniforms.uBurst.value = burst > 0 ? Math.sin(Math.PI * (1 - burst)) * 0.9 : 0;
         haloMat.uniforms.uTime.value = t;
         haloMat.uniforms.uIntro.value = intro;
         haloMat.uniforms.uSpread.value = 1 + scroll * 0.5;
@@ -499,9 +534,20 @@ export default function HeroSymbol() {
         fire.intensity = 500 * (0.92 + Math.sin(t * 1.3) * 0.08);
         composer.render();
       }
+      let ema = 16, lastT = 0, frames = 0, lowered = false;
       const frame = (now: number) => {
         raf = requestAnimationFrame(frame);
-        if (!visible || document.hidden) return;
+        if (!visible || document.hidden) { lastT = 0; return; }
+        if (lastT) { ema += (Math.min(100, now - lastT) - ema) * 0.05; frames++; }
+        lastT = now;
+        // Máquina lenta: baixa a resolução para manter a rolagem fluida.
+        if (!lowered && frames > 150 && ema > 26) {
+          lowered = true;
+          renderer.setPixelRatio(1);
+          composer.setPixelRatio(1);
+          haloMat.uniforms.uPx.value = 1;
+          resize();
+        }
         draw(now);
       };
 
@@ -514,6 +560,7 @@ export default function HeroSymbol() {
         ro.disconnect();
         io.disconnect();
         window.removeEventListener("pointermove", onMove);
+        window.removeEventListener("pointerdown", onDown);
         disposables.forEach((d) => d.dispose());
         bloom.dispose();
         envTex.dispose();

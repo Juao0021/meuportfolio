@@ -21,7 +21,7 @@ export function Experience() {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) return;
     // Inércia longa e macia: a página "desliza" e desacelera devagar.
-    const lenis = new Lenis({ lerp: 0.085, wheelMultiplier: 0.95, touchMultiplier: 1.15, smoothWheel: true, anchors: { offset: -90, duration: 1.6 } });
+    const lenis = new Lenis({ lerp: 0.065, wheelMultiplier: 1,  touchMultiplier: 1.15, smoothWheel: true, anchors: { offset: -90, duration: 1.6 } });
     lenisRef.current = lenis;
     // Progresso do hero (0..1): o texto sobe e some, o símbolo se aproxima.
     const onScroll = ({ scroll }: { scroll: number }) => {

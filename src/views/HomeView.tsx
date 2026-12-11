@@ -3,6 +3,7 @@ import HeroSymbol from "@/components/HeroSymbol";
 import { ScrollWords } from "@/components/ScrollWords";
 import { ArrowDown, ArrowRight } from "@/components/icons";
 import { BrandTiles } from "@/components/BrandTiles";
+import { Marquee } from "@/components/Marquee";
 import { href, type Locale } from "@/lib/i18n";
 import { getDictionary } from "@/content/dictionary";
 import { visibleProjects } from "@/content/projects";
@@ -38,6 +39,8 @@ export function HomeView({ locale }: { locale: Locale }) {
       </section>
 
       <BrandTiles t={h.tiles} />
+
+      <Marquee words={h.pillars.items.flatMap((i) => i.tags)} />
 
       <section className="section" aria-label={h.intro.label}>
         <div className="wrap intro-sec">
