@@ -7,7 +7,7 @@ import { href, type Locale } from "@/lib/i18n";
 import { getDictionary } from "@/content/dictionary";
 import { visibleProjects } from "@/content/projects";
 import { withOsMedia } from "@/content/os-media";
-import { CaseItem, ContactSection, FaqSection, Founder, Lines, Manifesto, OsBand, Pillars, Process } from "./sections";
+import { CaseItem, ContactSection, FaqSection, Founder, Manifesto, OsBand, Pillars, Process, Words } from "./sections";
 
 export function HomeView({ locale }: { locale: Locale }) {
   const t = getDictionary(locale);
@@ -57,7 +57,7 @@ export function HomeView({ locale }: { locale: Locale }) {
           <div className="section-head section-head--split">
             <div style={{ display: "grid", gap: 22 }}>
               <span className="label" data-reveal>{h.work.label}</span>
-              <h2 id="work" className="h2" data-in><Lines lines={[h.work.title]} /></h2>
+              <h2 id="work" className="h2" data-in><Words text={h.work.title} /></h2>
             </div>
           </div>
           <div className="work">

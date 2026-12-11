@@ -4,6 +4,8 @@ import { fontVars } from "@/lib/fonts";
 import { Nav } from "./Nav";
 import { Footer } from "./Footer";
 import { Experience } from "./Experience";
+import { Cosmos } from "./Cosmos";
+import { Cursor } from "./Cursor";
 import { N_PATH } from "./Logo";
 import { SITE_URL, type Locale } from "@/lib/i18n";
 import { CONTACT } from "@/lib/contact";
@@ -44,10 +46,12 @@ export function RootShell({ locale, children }: { locale: Locale; children: Reac
           </svg>
           <span className="intro__line" />
         </div>
+        <Cosmos />
         <Nav locale={locale} t={{ nav: t.nav, a11y: t.a11y }} />
         <Experience />
         <main id="conteudo" tabIndex={-1}>{children}</main>
         <Footer locale={locale} t={t} />
+        <Cursor />
         <div className="grain" aria-hidden="true" />
       </body>
     </html>

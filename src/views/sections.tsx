@@ -5,6 +5,7 @@ import { ProcessLine } from "@/components/ProcessLine";
 import { TiltLink } from "@/components/Tilt";
 import { Faq } from "@/components/Faq";
 import { ContactForm } from "@/components/ContactForm";
+import { ManifestoScrub } from "@/components/ManifestoScrub";
 import { CONTACT } from "@/lib/contact";
 import { href, projectHref, type Locale } from "@/lib/i18n";
 import type { Dictionary } from "@/content/dictionary";
@@ -19,6 +20,17 @@ export function Lines({ lines, base = 0, step = 0.08 }: { lines: string[]; base?
         <span key={i} className="line-mask">{i > 0 ? " " : null}
           <span style={{ ["--d" as string]: `${base + i * step}s` }}>{l}</span>
         </span>
+      ))}
+    </>
+  );
+}
+
+/** Título palavra por palavra: cada palavra sobe de uma máscara, em sequência. */
+export function Words({ text, base = 0, step = 0.05 }: { text: string; base?: number; step?: number }) {
+  return (
+    <>
+      {text.split(" ").map((w, i) => (
+        <span key={i} className="wd"><span style={{ ["--d" as string]: `${base + i * step}s` }}>{w}</span>{" "}</span>
       ))}
     </>
   );
@@ -45,7 +57,7 @@ export function Pillars({ t, locale }: T) {
         <div className="section-head section-head--split">
           <div className="grid" style={{ display: "grid", gap: 22 }}>
             <span className="label" data-reveal>{p.label}</span>
-            <h2 id="pilares" className="h2" data-reveal>{p.title}</h2>
+            <h2 id="pilares" className="h2" data-in><Words text={p.title} /></h2>
           </div>
         </div>
         <div className="pillars">
@@ -75,7 +87,7 @@ export function Process({ t }: { t: Dictionary }) {
       <div className="wrap">
         <div className="section-head">
           <span className="label" data-reveal>{p.label}</span>
-          <h2 id="processo" className="h2" data-reveal style={{ maxWidth: "18ch" }}>{p.title}</h2>
+          <h2 id="processo" className="h2" data-in style={{ maxWidth: "18ch" }}><Words text={p.title} /></h2>
         </div>
         <ol className="process">
           <ProcessLine />
@@ -155,16 +167,7 @@ export function OsBand({ t, locale, project }: T & { project: Project }) {
 
 export function Manifesto({ t }: { t: Dictionary }) {
   const m = t.home.manifesto;
-  return (
-    <section className="section manifesto" aria-labelledby="manifesto">
-      <div className="wrap">
-        <span className="label" data-reveal id="manifesto">{m.label}</span>
-        <p className="manifesto__lines" data-in style={{ marginTop: 40 }}>
-          <Lines lines={m.lines} step={0.12} />
-        </p>
-      </div>
-    </section>
-  );
+  return <ManifestoScrub label={m.label} lines={m.lines} />;
 }
 
 export function Founder({ t }: { t: Dictionary }) {
@@ -191,7 +194,7 @@ export function FaqSection({ t }: { t: Dictionary }) {
       <div className="wrap faq">
         <div className="section-head">
           <span className="label" data-reveal>FAQ</span>
-          <h2 id="faq" className="h2" data-reveal>{t.home.faqTitle}</h2>
+          <h2 id="faq" className="h2" data-in><Words text={t.home.faqTitle} /></h2>
         </div>
         <div data-reveal><Faq items={t.faq} /></div>
       </div>
@@ -223,7 +226,7 @@ export function ContactSection({ t, id = "contato" }: { t: Dictionary; id?: stri
       <div className="wrap contact">
         <div>
           <span className="label" data-reveal>{h.label}</span>
-          <h2 id={`${id}-t`} className="h2" data-reveal style={{ marginTop: 22 }}>{h.title}</h2>
+          <h2 id={`${id}-t`} className="h2" data-in style={{ marginTop: 22 }}><Words text={h.title} /></h2>
           <p className="lead" data-reveal style={{ marginTop: 22 }}>{h.text}</p>
           <div data-reveal><Channels t={t} /></div>
         </div>

@@ -18,7 +18,7 @@ export function TiltLink({ href, label, children, className = "case__media" }: {
     ref.current?.style.setProperty("--rx", "0deg");
   };
   return (
-    <Link ref={ref} href={href} className={className} aria-label={label} onPointerMove={onMove} onPointerLeave={reset}>
+    <Link ref={ref} href={href} className={className} aria-label={label} data-cursor="↗" onPointerMove={onMove} onPointerLeave={reset}>
       {children}
     </Link>
   );
