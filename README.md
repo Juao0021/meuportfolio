@@ -1,35 +1,65 @@
-# NEXO Studio — site de portfólio
+# NEXORA — portfólio
 
-Site estático (HTML, CSS e JavaScript puros), sem build e sem dependências.
+Site bilíngue (PT-BR padrão, EN em `/en`) da NEXORA, feito com Next.js 16 (App Router), React 19, three.js, motion e Lenis.
 
 ## Rodar localmente
-Os caminhos usam `/` (raiz), então abra por um servidor local, não clicando no arquivo:
 
-    cd nexo-studio
-    python3 -m http.server 8000
-    # abra http://localhost:8000
+    npm install
+    npm run dev          # http://localhost:3000
+    npm run build        # build de produção
+    npm start            # serve o build (use -- -p 3200 para outra porta)
+    npm test             # testes do link do WhatsApp
+    npm run typecheck
 
-## Publicar na Vercel
-1. Suba esta pasta para um repositório no GitHub.
-2. Em vercel.com, clique em "Add New → Project" e importe o repositório.
-3. Framework Preset: "Other". Deixe Build Command e Output Directory em branco.
-4. Clique em Deploy.
-5. Em Settings → Domains, adicione seu domínio.
+## Rotas
 
-## Domínio
-O endereço atual (`meu-site-lime-tau.vercel.app`) está em index.html (canonical, og:url, og:image e JSON-LD), robots.txt e sitemap.xml. Se trocar de domínio, atualize esses 3 arquivos.
+| PT | EN |
+| --- | --- |
+| `/` | `/en` |
+| `/projetos`, `/projetos/[slug]` | `/en/projects`, `/en/projects/[slug]` |
+| `/solucoes` (abas `#experience`, `#technology`, `#products`) | `/en/solutions` |
+| `/sobre` | `/en/about` |
+| `/contato` (`?necessidade=site\|sistema\|plataforma\|ajuda`) | `/en/contact` (`?need=`) |
 
-## Capturas de tela do portfólio
-As imagens dos 3 projetos estão em `assets/projetos/` (formato webp, proporção 2:1). Para trocar uma, salve a nova com o mesmo nome. Se um arquivo sumir, o card mostra uma capa com o nome do projeto.
+Também: `sitemap.xml`, `robots.txt`, página 404 global, ícones e `og.png`.
 
-## Pendências
-- Confirmar com as clientes que podem aparecer no portfólio.
-- O contato usa o Instagram pessoal (@_juao46). Quando criar o perfil da NEXO Studio, troque o link em index.html (contato, rodapé e JSON-LD).
+## Onde editar
 
-## Estrutura
-    index.html        página única
-    404.html          página de erro
-    css/style.css     estilos
-    js/main.js        menu, animações e formulário
-    assets/           logo original, favicon e imagem de compartilhamento
-    robots.txt, sitemap.xml, vercel.json
+- Textos (PT e EN): `src/content/dictionary.ts`
+- Projetos: `src/content/projects.ts` (imagens em `public/projetos/<slug>/`)
+- Contatos e mensagem do WhatsApp: `src/lib/contact.ts`
+- Rotas e idiomas: `src/lib/i18n.ts`; SEO: `src/lib/seo.ts`
+- Estilos: `src/styles/globals.css`; símbolo 3D: `src/components/HeroSymbol.tsx`; logo 2D: `src/components/Logo.tsx`
+- Arquivos da marca (SVG/PNG): `brand/`
+
+## Formulário
+
+Não envia nada para servidor: valida, monta a mensagem e abre `wa.me/5547991672785` com o texto. Nenhum dado é guardado.
+
+## Projeto imobiliário (oculto)
+
+Já existe em `src/content/projects.ts` com `hidden: true`. Quando houver nome, link e imagens reais, preencha os dados, coloque as imagens em `public/projetos/<slug>/` e remova `hidden`.
+
+## Vídeo do NEXORA OS
+
+O player está pronto e mostra "Demonstração em vídeo em preparação." enquanto não houver arquivo. Para gravar uma navegação real:
+
+    cd tools/record-os
+    npm run setup                 # uma vez
+    npm run record                # padrão: http://localhost:3001
+
+Abre o Edge na tela de login: **você** entra com sua conta (o script nunca lê a senha; use uma conta com dados de demonstração). Depois ele grava os módulos e salva:
+
+- `public/video/nexora-os-demo.webm` e `public/video/nexora-os-poster.jpg`
+- `public/projetos/nexora-os/module-*.jpg` (capturas)
+
+No próximo `npm run build` tudo entra na página do NEXORA OS sozinho (`src/content/os-media.ts`). Revise o vídeo antes de publicar: nada de dados reais de clientes.
+
+## Variáveis opcionais
+
+- `NEXT_PUBLIC_SITE_URL` — domínio final (padrão `https://meuportfolioop.vercel.app`)
+- `NEXT_PUBLIC_GSC_VERIFICATION` — código de verificação do Google Search Console
+
+## Publicação
+
+O `vercel.json` define `"framework": "nextjs"`. Esta branch ainda não foi publicada; a publicação depende da sua aprovação.
