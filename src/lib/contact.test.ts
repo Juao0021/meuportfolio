@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { buildWhatsAppUrl, validateLead } from "./contact.ts";
 
-const labels = { greeting: "Olá, NEXORA!", name: "Nome", company: "Empresa", need: "Necessidade", idea: "Ideia", footer: "Enviado pelo site" };
+const labels = { greeting: "Olá, ALORA!", name: "Nome", company: "Empresa", need: "Necessidade", idea: "Ideia", footer: "Enviado pelo site" };
 
 test("gera link wa.me com texto codificado", () => {
   const { url, text } = buildWhatsAppUrl({ name: " Ana ", company: "", needLabel: "Site & loja", idea: "Quero um site novo #1" }, labels);

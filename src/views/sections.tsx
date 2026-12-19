@@ -2,11 +2,9 @@ import { Fragment } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, ArrowUpRight } from "@/components/icons";
-import { ProcessLine } from "@/components/ProcessLine";
 import { GlowLink } from "@/components/GlowLink";
 import { LightField } from "@/components/LightField";
 import { Faq } from "@/components/Faq";
-import { ContactForm } from "@/components/ContactForm";
 import { ManifestoScrub } from "@/components/ManifestoScrub";
 import { GlowCard } from "@/components/GlowCard";
 import { Mark } from "@/components/Logo";
@@ -57,62 +55,6 @@ export function PageHead({ label, title, lead, children, light = false }: { labe
   );
 }
 
-export function Pillars({ t, locale }: T) {
-  const p = t.home.pillars;
-  return (
-    <section className="section" aria-labelledby="pilares">
-      <div className="wrap">
-        <div className="section-head section-head--split">
-          <div className="grid" style={{ display: "grid", gap: 22 }}>
-            <span className="label" data-reveal>{p.label}</span>
-            <h2 id="pilares" className="h2" data-in><Words text={p.title} /></h2>
-          </div>
-        </div>
-        <div className="pillars">
-          {p.items.map((it, i) => (
-            <article key={it.key} className="pillar" data-reveal style={{ ["--d" as string]: `${i * 0.08}s` }}>
-              <span className="pillar__n">0{i + 1}</span>
-              <h3 className="pillar__name">{it.name}</h3>
-              <div style={{ display: "grid", gap: 16 }}>
-                <p className="pillar__text">{it.text}</p>
-                <ul className="pillar__tags">{it.tags.map((tag) => <li key={tag} className="tag">{tag}</li>)}</ul>
-              </div>
-              <span className="pillar__arrow" aria-hidden="true"><ArrowRight /></span>
-              <Link className="pillar__go" href={href(locale, "solutions", it.key)} aria-label={`${it.name} — ${t.common.learnMore}`} />
-            </article>
-          ))}
-        </div>
-        <p className="unique" data-reveal>{t.brand.unique}</p>
-      </div>
-    </section>
-  );
-}
-
-export function Process({ t }: { t: Dictionary }) {
-  const p = t.home.process;
-  return (
-    <section className="section" aria-labelledby="processo">
-      <div className="wrap">
-        <div className="section-head">
-          <span className="label" data-reveal>{p.label}</span>
-          <h2 id="processo" className="h2" data-in style={{ maxWidth: "18ch" }}><Words text={p.title} /></h2>
-        </div>
-        <ol className="process">
-          <ProcessLine />
-          {p.steps.map((s, i) => (
-            <li key={s.n} className="step" data-in style={{ ["--d" as string]: `${i * 0.1}s` }}>
-              <span className="step__dot" aria-hidden="true" />
-              <span className="step__n" aria-hidden="true">{s.n}</span>
-              <h3 className="step__title">{s.title}</h3>
-              <p className="step__text">{s.text}</p>
-            </li>
-          ))}
-        </ol>
-      </div>
-    </section>
-  );
-}
-
 export function KindBadge({ kind, t }: { kind: Project["kind"]; t: Dictionary }) {
   return <span className={`kind kind--${kind}`}>{t.common.kinds[kind]}</span>;
 }
@@ -154,54 +96,9 @@ export function CaseItem({ p, t, locale, wide = false, priority = false }: T & {
   );
 }
 
-export function OsBand({ t, locale, project }: T & { project: Project }) {
-  const o = t.home.os;
-  return (
-    <section className="section section--tight" aria-labelledby="nexora-os">
-      <div className="wrap">
-        <div className="os-band" data-reveal>
-          <div className="os-band__inner">
-            <div style={{ display: "grid", gap: 26 }}>
-              <span className="label">{o.label} · {t.common.kinds.product}</span>
-              <h2 id="nexora-os" className="os-band__title">ALORA <span>OS</span></h2>
-              <p className="lead">{o.text}</p>
-              <ul className="os-band__feats">
-                {project.features[locale].slice(0, 6).map((f) => <li key={f} className="tag">{f}</li>)}
-              </ul>
-              <p className="muted small">{o.note}</p>
-              <div><Link className="btn btn--primary" href={projectHref(locale, project.slug)}>{o.cta} <ArrowUpRight /></Link></div>
-            </div>
-            <div className="os-band__media">
-              <Image src={project.cover.src} alt={project.cover.alt[locale]} width={project.cover.w} height={project.cover.h} sizes="(min-width: 1000px) 55vw, 100vw" />
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 export function Manifesto({ t }: { t: Dictionary }) {
   const m = t.home.manifesto;
   return <ManifestoScrub label={m.label} lines={m.lines} />;
-}
-
-export function Founder({ t }: { t: Dictionary }) {
-  const f = t.home.founder;
-  return (
-    <section className="section--tight" aria-label={f.label}>
-      <div className="wrap">
-        <div className="founder" data-reveal>
-          <span className="label">{f.label}</span>
-          <div>
-            <p className="founder__name">{f.name}</p>
-            <p className="muted small mono">{f.role}</p>
-          </div>
-          <p className="founder__text">{f.text}</p>
-        </div>
-      </div>
-    </section>
-  );
 }
 
 export function FaqSection({ t }: { t: Dictionary }) {
@@ -231,23 +128,6 @@ export function Channels({ t }: { t: Dictionary }) {
         <ArrowUpRight />
       </a>
     </div>
-  );
-}
-
-export function ContactSection({ t, id = "contato" }: { t: Dictionary; id?: string }) {
-  const h = t.home.contact;
-  return (
-    <section className="section" id={id} aria-labelledby={`${id}-t`}>
-      <div className="wrap contact">
-        <div>
-          <span className="label" data-reveal>{h.label}</span>
-          <h2 id={`${id}-t`} className="h2" data-in style={{ marginTop: 22 }}><Words text={h.title} /></h2>
-          <p className="lead" data-reveal style={{ marginTop: 22 }}>{h.text}</p>
-          <div data-reveal><Channels t={t} /></div>
-        </div>
-        <div data-reveal><ContactForm t={t.contact.form} /></div>
-      </div>
-    </section>
   );
 }
 

@@ -1,13 +1,14 @@
-# NEXORA — portfólio
+# ALORA — portfólio
 
-Site bilíngue (PT-BR padrão, EN em `/en`) da NEXORA, feito com Next.js 16 (App Router), React 19, three.js, motion e Lenis.
+Site bilíngue (PT-BR padrão, EN em `/en`) da ALORA, feito com Next.js 16 (App Router), React 19, three.js, motion e Lenis.
+No ar em https://meuportfolioop.vercel.app (Vercel publica cada push na `main`).
 
 ## Rodar localmente
 
     npm install
-    npm run dev          # http://localhost:3000
+    npm run dev          # http://localhost:3000 (ou: npm run dev -- -p 3100)
     npm run build        # build de produção
-    npm start            # serve o build (use -- -p 3200 para outra porta)
+    npm start            # serve o build
     npm test             # testes do link do WhatsApp
     npm run typecheck
 
@@ -21,7 +22,7 @@ Site bilíngue (PT-BR padrão, EN em `/en`) da NEXORA, feito com Next.js 16 (App
 | `/sobre` | `/en/about` |
 | `/contato` (`?necessidade=site\|sistema\|plataforma\|ajuda`) | `/en/contact` (`?need=`) |
 
-Também: `sitemap.xml`, `robots.txt`, página 404 global, ícones e `og.png`.
+Projetos: `podologa-valdirene`, `bia-souza-beauty` e `alora-os`. Também: `sitemap.xml`, `robots.txt`, página 404 global, ícones e `og.png`.
 
 ## Onde editar
 
@@ -29,37 +30,32 @@ Também: `sitemap.xml`, `robots.txt`, página 404 global, ícones e `og.png`.
 - Projetos: `src/content/projects.ts` (imagens em `public/projetos/<slug>/`)
 - Contatos e mensagem do WhatsApp: `src/lib/contact.ts`
 - Rotas e idiomas: `src/lib/i18n.ts`; SEO: `src/lib/seo.ts`
-- Estilos: `src/styles/globals.css`; símbolo 3D: `src/components/HeroSymbol.tsx`; logo 2D: `src/components/Logo.tsx`
-- Arquivos da marca (SVG/PNG): `brand/`
+- Estilos: `src/styles/globals.css`
+- Marca: símbolo A em `src/lib/amark.ts` (logo, favicon, intro, cortina e partículas do hero usam esse desenho), logo em `src/components/Logo.tsx`; arquivos SVG em `brand/`, PNG em `public/brand/`
+- Hero com partículas: `src/components/HeroParticles.tsx`
+
+## ALORA OS (página do produto)
+
+`src/content/os-media.ts` monta a página no build a partir de:
+
+- `public/video/alora-os-demo.mp4` (ou `.webm`) e `public/video/alora-os-poster.jpg`
+- `public/projetos/alora-os/module-<nome>.jpg` (1440×900), na ordem: overview, projetos, vendas, financeiro, ia, automacoes, planejamento, integracoes
+
+Para atualizar, troque os arquivos e publique. Use sempre valores de demonstração e nada de dados pessoais ou de clientes.
+
+## ALORA Analytics
+
+O script do ALORA OS fica em `src/components/RootShell.tsx` (projeto "Portfólio ALORA" no ALORA OS). As visitas aparecem em Integrações, no ALORA OS. Não usa cookies.
 
 ## Formulário
 
-Não envia nada para servidor: valida, monta a mensagem e abre `wa.me/5547991672785` com o texto. Nenhum dado é guardado.
+Não envia nada para servidor: valida, monta a mensagem e abre o WhatsApp com o texto. Nenhum dado é guardado.
 
 ## Projeto imobiliário (oculto)
 
 Já existe em `src/content/projects.ts` com `hidden: true`. Quando houver nome, link e imagens reais, preencha os dados, coloque as imagens em `public/projetos/<slug>/` e remova `hidden`.
 
-## Vídeo do NEXORA OS
-
-O player está pronto e mostra "Demonstração em vídeo em preparação." enquanto não houver arquivo. Para gravar uma navegação real:
-
-    cd tools/record-os
-    npm run setup                 # uma vez
-    npm run record                # padrão: http://localhost:3001
-
-Abre o Edge na tela de login: **você** entra com sua conta (o script nunca lê a senha; use uma conta com dados de demonstração). Depois ele grava os módulos e salva:
-
-- `public/video/nexora-os-demo.webm` e `public/video/nexora-os-poster.jpg`
-- `public/projetos/nexora-os/module-*.jpg` (capturas)
-
-No próximo `npm run build` tudo entra na página do NEXORA OS sozinho (`src/content/os-media.ts`). Revise o vídeo antes de publicar: nada de dados reais de clientes.
-
 ## Variáveis opcionais
 
-- `NEXT_PUBLIC_SITE_URL` — domínio final (padrão `https://meuportfolioop.vercel.app`)
-- `NEXT_PUBLIC_GSC_VERIFICATION` — código de verificação do Google Search Console
-
-## Publicação
-
-O `vercel.json` define `"framework": "nextjs"`. Esta branch ainda não foi publicada; a publicação depende da sua aprovação.
+- `NEXT_PUBLIC_SITE_URL`: domínio final (padrão `https://meuportfolioop.vercel.app`)
+- `NEXT_PUBLIC_GSC_VERIFICATION`: código de verificação do Google Search Console

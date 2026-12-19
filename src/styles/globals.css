@@ -1,5 +1,5 @@
 /* ==========================================================================
-   NEXORA — design system
+   ALORA — design system
    Dark only · graphite base · orange signature · editorial grid
    ========================================================================== */
 
@@ -423,7 +423,7 @@ html:not(.no-intro) .hero { --intro: 1.25s; }
 }
 
 /* --------------------------------------------------------------------------
-   NEXORA OS highlight
+   ALORA OS highlight
    -------------------------------------------------------------------------- */
 .os-band { position: relative; border-radius: clamp(24px, 3vw, 40px); overflow: hidden; background: var(--bg-1); border: 1px solid var(--line); isolation: isolate; }
 .os-band::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(80% 70% at 85% 0%, rgba(255, 107, 44, 0.18), transparent 60%), radial-gradient(60% 50% at 0% 100%, rgba(255, 107, 44, 0.06), transparent 60%); }

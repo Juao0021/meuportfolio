@@ -68,13 +68,6 @@ const pt = {
       hint: "Mova o cursor — a luz se desvia",
       hintTouch: "Toque para espalhar a luz",
     },
-    tiles: {
-      label: "Identidade ALORA",
-      one: "Design · Tecnologia · Estratégia",
-      two: "Monograma ALORA",
-      three: "Inovação que conecta possibilidades.",
-      four: "Technology & Digital Studio",
-    },
     intro: {
       label: "A ALORA",
       text: "Somos um estúdio de tecnologia. Criamos experiências digitais, sistemas sob medida e produtos próprios — com o mesmo cuidado na forma e na função, do primeiro esboço à entrega.",
@@ -316,13 +309,6 @@ const en: Dictionary = {
       discover: "Discover more",
       hint: "Move your cursor — the light bends",
       hintTouch: "Tap to scatter the light",
-    },
-    tiles: {
-      label: "ALORA identity",
-      one: "Design · Technology · Strategy",
-      two: "ALORA monogram",
-      three: "Innovation that connects possibilities.",
-      four: "Technology & Digital Studio",
     },
     intro: {
       label: "ALORA",

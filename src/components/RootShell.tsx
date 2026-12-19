@@ -11,7 +11,10 @@ import { SITE_URL, type Locale } from "@/lib/i18n";
 import { CONTACT } from "@/lib/contact";
 import { getDictionary } from "@/content/dictionary";
 
-const BOOT = `(function(){var d=document.documentElement;d.classList.remove('no-js');try{if(sessionStorage.getItem('nx-intro')||matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('no-intro')}else{sessionStorage.setItem('nx-intro','1')}}catch(e){d.classList.add('no-intro')}})();`;
+const ANALYTICS_SRC = "https://alora-saas.vercel.app/nx.js";
+const ANALYTICS_SITE = "2e27827c3f824e169770e11d1e11b260";
+
+const BOOT = `(function(){var d=document.documentElement;d.classList.remove('no-js');try{if(sessionStorage.getItem('alora-intro')||matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('no-intro')}else{sessionStorage.setItem('alora-intro','1')}}catch(e){d.classList.add('no-intro')}})();`;
 
 export function RootShell({ locale, children }: { locale: Locale; children: ReactNode }) {
   const t = getDictionary(locale);
@@ -35,6 +38,8 @@ export function RootShell({ locale, children }: { locale: Locale; children: Reac
       <head>
         <script dangerouslySetInnerHTML={{ __html: BOOT }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(org).replace(/</g, "\\u003c") }} />
+        {/* ALORA Analytics (ALORA OS): visitas, origem e cliques, sem cookies */}
+        <script defer src={ANALYTICS_SRC} data-site={ANALYTICS_SITE} />
       </head>
       <body>
         <a className="skip" href="#conteudo">{t.a11y.skip}</a>
