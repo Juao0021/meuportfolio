@@ -31,7 +31,7 @@ const mob = (folder: string, file: string, alt: L): Shot => ({ src: `/projetos/$
 
 const V = "podologa-valdirene";
 const B = "bia-souza-beauty";
-const O = "nexora-os";
+const O = "alora-os";
 
 export const projects: Project[] = [
   {
@@ -227,8 +227,6 @@ export const projects: Project[] = [
       desk(O, "os-login-desk.jpg", { pt: "Tela de acesso restrito do ALORA OS", en: "ALORA OS restricted sign-in screen" }),
       mob(O, "os-login-mob.jpg", { pt: "Tela de acesso no celular", en: "Sign-in screen on mobile" }),
     ],
-    // Quando o vídeo real for gravado (tools/record-os), adicione aqui:
-    // video: { sources: [{ src: "/video/nexora-os-demo.webm", type: "video/webm" }], poster: "/video/nexora-os-poster.jpg" },
   },
   {
     slug: "imobiliaria",

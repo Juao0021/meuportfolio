@@ -14,11 +14,11 @@ const LABELS: Record<string, { pt: string; en: string }> = {
   integracoes: { pt: "Integrações", en: "Integrations" },
 };
 
-/** Inclui automaticamente o vídeo e as capturas gravadas por tools/record-os (lidos no build). */
+/** Inclui automaticamente o vídeo e as capturas gravadas por a pasta public/ (lidos no build). */
 export function withOsMedia(p: Project): Project {
-  if (p.slug !== "nexora-os") return p;
+  if (p.slug !== "alora-os") return p;
   const pub = join(process.cwd(), "public");
-  const shotsDir = join(pub, "projetos", "nexora-os");
+  const shotsDir = join(pub, "projetos", "alora-os");
   const order = Object.keys(LABELS);
   const modules: Shot[] = existsSync(shotsDir)
     ? readdirSync(shotsDir)
@@ -27,11 +27,11 @@ export function withOsMedia(p: Project): Project {
         .map((f) => {
           const key = f.slice(7, -4);
           const l = LABELS[key] ?? { pt: key, en: key };
-          return { src: `/projetos/nexora-os/${f}`, w: 1440, h: 900, device: "desktop", alt: { pt: `ALORA OS — ${l.pt}`, en: `ALORA OS — ${l.en}` } };
+          return { src: `/projetos/alora-os/${f}`, w: 1440, h: 900, device: "desktop", alt: { pt: `ALORA OS — ${l.pt}`, en: `ALORA OS — ${l.en}` } };
         })
     : [];
-  const hasVideo = existsSync(join(pub, "video", "nexora-os-demo.webm")) || existsSync(join(pub, "video", "nexora-os-demo.mp4"));
-  const hasPoster = existsSync(join(pub, "video", "nexora-os-poster.jpg"));
+  const hasVideo = existsSync(join(pub, "video", "alora-os-demo.webm")) || existsSync(join(pub, "video", "alora-os-demo.mp4"));
+  const hasPoster = existsSync(join(pub, "video", "alora-os-poster.jpg"));
   return {
     ...p,
     cover: modules[0] ?? p.cover,
@@ -39,10 +39,10 @@ export function withOsMedia(p: Project): Project {
     video: p.video ?? (hasVideo
       ? {
           sources: [
-            ...(existsSync(join(pub, "video", "nexora-os-demo.mp4")) ? [{ src: "/video/nexora-os-demo.mp4", type: "video/mp4" }] : []),
-            ...(existsSync(join(pub, "video", "nexora-os-demo.webm")) ? [{ src: "/video/nexora-os-demo.webm", type: "video/webm" }] : []),
+            ...(existsSync(join(pub, "video", "alora-os-demo.mp4")) ? [{ src: "/video/alora-os-demo.mp4", type: "video/mp4" }] : []),
+            ...(existsSync(join(pub, "video", "alora-os-demo.webm")) ? [{ src: "/video/alora-os-demo.webm", type: "video/webm" }] : []),
           ],
-          poster: hasPoster ? "/video/nexora-os-poster.jpg" : undefined,
+          poster: hasPoster ? "/video/alora-os-poster.jpg" : undefined,
         }
       : undefined),
   };
