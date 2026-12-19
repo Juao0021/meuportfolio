@@ -6,7 +6,7 @@ import { Footer } from "./Footer";
 import { Experience } from "./Experience";
 import { Cosmos } from "./Cosmos";
 import { Cursor } from "./Cursor";
-import { N_PATH } from "./Logo";
+import { A_PATH } from "./Logo";
 import { SITE_URL, type Locale } from "@/lib/i18n";
 import { CONTACT } from "@/lib/contact";
 import { getDictionary } from "@/content/dictionary";
@@ -18,15 +18,14 @@ export function RootShell({ locale, children }: { locale: Locale; children: Reac
   const org = {
     "@context": "https://schema.org",
     "@type": "Organization",
-    name: "NEXORA",
-    alternateName: "NEXORA — Technology & Digital Studio",
+    name: "ALORA",
+    alternateName: "ALORA — Technology & Digital Studio",
     url: SITE_URL + (locale === "en" ? "/en" : "/"),
-    logo: SITE_URL + "/brand/nexora-mark.png",
+    logo: SITE_URL + "/brand/alora-mark.png",
     slogan: t.brand.tagline,
     description: t.meta.home.description,
     email: CONTACT.email,
     telephone: "+55-47-99167-2785",
-    sameAs: [CONTACT.instagram],
     founder: { "@type": "Person", name: "João Pedro Albano" },
     contactPoint: { "@type": "ContactPoint", contactType: "sales", telephone: "+55-47-99167-2785", availableLanguage: ["Portuguese", "English"] },
   };
@@ -41,8 +40,8 @@ export function RootShell({ locale, children }: { locale: Locale; children: Reac
         <a className="skip" href="#conteudo">{t.a11y.skip}</a>
         <div className="intro" aria-hidden="true">
           <svg viewBox="0 0 64 64">
-            <path d={N_PATH} pathLength={1} fill="none" stroke="#e9e6e1" strokeWidth="3" strokeLinejoin="round" />
-            <path d={N_PATH} pathLength={1} fill="none" stroke="#ff5a14" strokeWidth="1.2" strokeLinejoin="round" />
+            <path d={A_PATH} pathLength={1} fill="none" stroke="#e9e6e1" strokeWidth="2.2" strokeLinejoin="round" />
+            <path d={A_PATH} pathLength={1} fill="none" stroke="#ff5a14" strokeWidth="1" strokeLinejoin="round" />
           </svg>
           <span className="intro__line" />
         </div>

@@ -14,6 +14,7 @@ export function ScrollWords({ text, className = "statement" }: { text: string; c
       const r = el.getBoundingClientRect();
       const vh = window.innerHeight;
       const p = Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (r.height + vh * 0.35)));
+      el.style.setProperty("--p", p.toFixed(3));
       const n = Math.round(p * words.length);
       words.forEach((w, i) => w.classList.toggle("on", i < n));
     };

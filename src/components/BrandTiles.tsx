@@ -1,4 +1,4 @@
-import { N_PATH } from "./Logo";
+import { A_PATH } from "./Logo";
 import type { Dictionary } from "@/content/dictionary";
 
 /** Faixa de quatro quadros da identidade (abaixo do hero). Tudo vetorial, exceto o close do símbolo 3D. */
@@ -10,7 +10,7 @@ export function BrandTiles({ t }: { t: Dictionary["home"]["tiles"] }) {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/brand/symbol-close.jpg" alt="" width={900} height={620} loading="lazy" decoding="async" />
           <figcaption className="tile__cap">
-            <b>NEXORA</b>
+            <b>ALORA</b>
             <span>{t.one}</span>
           </figcaption>
         </figure>
@@ -18,7 +18,7 @@ export function BrandTiles({ t }: { t: Dictionary["home"]["tiles"] }) {
         <figure className="tile tile--mono" data-reveal style={{ ["--d" as string]: "0.08s" }}>
           <MonogramConstruction />
           <figcaption className="tile__cap tile__cap--center">
-            <b>NEXORA</b>
+            <b>ALORA</b>
             <span>{t.two}</span>
           </figcaption>
         </figure>
@@ -36,7 +36,7 @@ export function BrandTiles({ t }: { t: Dictionary["home"]["tiles"] }) {
           <figcaption className="tile__cap tile__cap--end">
             <Spark />
             <span>
-              <b>NEXORA</b>
+              <b>ALORA</b>
               <span>{t.four}</span>
             </span>
           </figcaption>
@@ -69,8 +69,8 @@ function MonogramConstruction() {
         <line x1="90" y1="250" x2="310" y2="30" />
       </g>
       <g transform="translate(126.4 52) scale(2.3)" fill="none" strokeLinejoin="round">
-        <path d={N_PATH} stroke="#f2efea" strokeWidth="2.6" />
-        <path d={N_PATH} stroke="#08080a" strokeWidth="1.9" />
+        <path d={A_PATH} stroke="#f2efea" strokeWidth="2.6" />
+        <path d={A_PATH} stroke="#08080a" strokeWidth="1.9" />
       </g>
       <g fill="#ff6b2c">
         <circle cx="150" cy="104" r="1.8" />

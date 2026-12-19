@@ -3,7 +3,7 @@ import "@/styles/globals.css";
 import { fontVars } from "@/lib/fonts";
 import { Mark } from "@/components/Logo";
 
-export const metadata: Metadata = { title: "404 · NEXORA", robots: { index: false } };
+export const metadata: Metadata = { title: "404 · ALORA", robots: { index: false } };
 
 export default function GlobalNotFound() {
   return (

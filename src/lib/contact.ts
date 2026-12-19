@@ -2,8 +2,6 @@ export const CONTACT = {
   whatsappNumber: "5547991672785",
   whatsappDisplay: "+55 47 99167-2785",
   email: "ejoaopedro851@gmail.com",
-  instagram: "https://www.instagram.com/_nexostudios/",
-  instagramHandle: "@_nexostudios",
 } as const;
 
 export const NEEDS = ["site", "sistema", "plataforma", "ajuda"] as const;

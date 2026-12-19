@@ -18,15 +18,15 @@ type Tab = {
 
 const pt = {
   meta: {
-    siteName: "NEXORA",
+    siteName: "ALORA",
     home: {
-      title: "NEXORA — Technology & Digital Studio",
+      title: "ALORA — Technology & Digital Studio",
       description:
         "Estúdio de tecnologia que cria sites profissionais, sistemas sob medida, automações e produtos digitais. Construindo o futuro através da tecnologia.",
     },
-    projects: { title: "Projetos", description: "Projetos reais e produtos próprios desenvolvidos pela NEXORA: sites institucionais, plataformas e SaaS." },
+    projects: { title: "Projetos", description: "Projetos reais e produtos próprios desenvolvidos pela ALORA: sites institucionais, plataformas e SaaS." },
     solutions: { title: "Soluções", description: "Digital Experience, Technology Solutions e Digital Products: sites, sistemas sob medida, automações e SaaS personalizados." },
-    about: { title: "Sobre", description: "Quem é a NEXORA, nosso propósito e a forma como unimos tecnologia, design e estratégia." },
+    about: { title: "Sobre", description: "Quem é a ALORA, nosso propósito e a forma como unimos tecnologia, design e estratégia." },
     contact: { title: "Contato", description: "Conte sua ideia e receba um atendimento personalizado pelo WhatsApp. Orçamentos sob medida para cada projeto." },
     notFound: "Página não encontrada",
   },
@@ -34,7 +34,7 @@ const pt = {
     skip: "Ir para o conteúdo",
     menuOpen: "Abrir menu",
     menuClose: "Fechar menu",
-    home: "NEXORA, página inicial",
+    home: "ALORA, página inicial",
     language: "Idioma",
     newTab: "(abre em nova aba)",
   },
@@ -65,16 +65,18 @@ const pt = {
       lead: "Sites, sistemas e produtos digitais desenhados com rigor estético e construídos com engenharia de verdade.",
       pillars: ["Digital Experience", "Technology Solutions", "Digital Products"],
       discover: "Descubra mais",
+      hint: "Mova o cursor — a luz se desvia",
+      hintTouch: "Toque para espalhar a luz",
     },
     tiles: {
-      label: "Identidade NEXORA",
+      label: "Identidade ALORA",
       one: "Design · Tecnologia · Estratégia",
-      two: "Monograma NEXORA",
+      two: "Monograma ALORA",
       three: "Inovação que conecta possibilidades.",
       four: "Technology & Digital Studio",
     },
     intro: {
-      label: "A NEXORA",
+      label: "A ALORA",
       text: "Somos um estúdio de tecnologia. Criamos experiências digitais, sistemas sob medida e produtos próprios — com o mesmo cuidado na forma e na função, do primeiro esboço à entrega.",
       aside: "Para pequenos negócios, empresas em crescimento, startups e empreendedores de qualquer segmento.",
     },
@@ -100,10 +102,10 @@ const pt = {
     work: { label: "Projetos selecionados", title: "Trabalho real, resultado visível." },
     os: {
       label: "Em destaque",
-      title: "NEXORA OS",
-      text: "Uma plataforma de gestão completa, desenvolvida do zero pela NEXORA para centralizar projetos, vendas, finanças, automações e inteligência artificial em um só lugar.",
+      title: "ALORA OS",
+      text: "Uma plataforma de gestão completa, desenvolvida do zero pela ALORA para centralizar projetos, vendas, finanças, automações e inteligência artificial em um só lugar.",
       note: "Um case real que demonstra o que conseguimos construir para o seu negócio.",
-      cta: "Conhecer o NEXORA OS",
+      cta: "Conhecer o ALORA OS",
     },
     manifesto: {
       label: "Manifesto",
@@ -118,8 +120,8 @@ const pt = {
     founder: {
       label: "Fundador",
       name: "João Pedro Albano",
-      role: "Fundador da NEXORA",
-      text: "João Pedro Albano é o fundador da NEXORA, responsável pela visão e direção da empresa.",
+      role: "Fundador da ALORA",
+      text: "João Pedro Albano é o fundador da ALORA, responsável pela visão e direção da empresa.",
     },
     faqTitle: "Perguntas frequentes",
     contact: { label: "Contato", title: "Vamos construir algo juntos?", text: "Conte a sua ideia. A conversa continua pelo WhatsApp, com um atendimento feito para o seu caso." },
@@ -127,20 +129,20 @@ const pt = {
   projects: {
     label: "Projetos",
     title: "Projetos que saíram do papel.",
-    lead: "Sites reais para clientes reais e produtos próprios que demonstram o alcance da NEXORA.",
+    lead: "Sites reais para clientes reais e produtos próprios que demonstram o alcance da ALORA.",
     legend: "Cada projeto está identificado como projeto real, produto próprio ou conceitual.",
     sections: { overview: "Apresentação", objective: "Objetivo", solutions: "Soluções desenvolvidas", features: "Funcionalidades", gallery: "Galeria" },
   },
   os: {
     label: "Produto próprio",
-    lead: "Plataforma de gestão desenvolvida pela NEXORA — um case de SaaS construído do zero.",
+    lead: "Plataforma de gestão desenvolvida pela ALORA — um case de SaaS construído do zero.",
     purposeTitle: "Objetivo da plataforma",
     featuresTitle: "Funcionalidades existentes",
     galleryTitle: "Capturas reais da interface",
     videoTitle: "Demonstração em vídeo",
     videoPending: "Demonstração em vídeo em preparação.",
     ctaTitle: "Precisa de um SaaS sob medida?",
-    ctaText: "O NEXORA OS não é um produto à venda: é uma demonstração do que desenvolvemos. A NEXORA cria plataformas e SaaS personalizados para o seu negócio.",
+    ctaText: "O ALORA OS não é um produto à venda: é uma demonstração do que desenvolvemos. A ALORA cria plataformas e SaaS personalizados para o seu negócio.",
     cta: "Quero desenvolver minha plataforma",
     player: { play: "Reproduzir", pause: "Pausar", mute: "Silenciar", unmute: "Ativar som", fullscreen: "Tela cheia", seek: "Posição do vídeo" },
   },
@@ -203,7 +205,7 @@ const pt = {
   about: {
     label: "Sobre",
     title: "Tecnologia com direção de arte.",
-    who: { title: "Quem somos", text: "A NEXORA é um estúdio de tecnologia e design digital. Desenvolvemos sites, sistemas e produtos digitais para empresas de diferentes segmentos e portes." },
+    who: { title: "Quem somos", text: "A ALORA é um estúdio de tecnologia e design digital. Desenvolvemos sites, sistemas e produtos digitais para empresas de diferentes segmentos e portes." },
     purpose: { title: "Propósito", text: "Usar a tecnologia para resolver problemas reais de negócios — com soluções claras, bonitas e que funcionam de verdade." },
     vision: { title: "Visão", text: "Criatividade e tecnologia não competem: se completam. O que é bem desenhado é mais fácil de usar, e o que é bem construído dura." },
     philosophy: {
@@ -251,7 +253,7 @@ const pt = {
       },
       opened: "Abrimos o WhatsApp em uma nova aba com a sua mensagem pronta. Se nada abriu,",
       openedLink: "clique aqui",
-      message: { greeting: "Olá, NEXORA! Vim pelo site e gostaria de conversar sobre um projeto.", name: "Nome", company: "Empresa", need: "Necessidade", idea: "Ideia", footer: "Mensagem enviada pelo formulário do site." },
+      message: { greeting: "Olá, ALORA! Vim pelo site e gostaria de conversar sobre um projeto.", name: "Nome", company: "Empresa", need: "Necessidade", idea: "Ideia", footer: "Mensagem enviada pelo formulário do site." },
     },
   },
   faq: [
@@ -272,19 +274,19 @@ export type Dictionary = typeof pt;
 
 const en: Dictionary = {
   meta: {
-    siteName: "NEXORA",
+    siteName: "ALORA",
     home: {
-      title: "NEXORA — Technology & Digital Studio",
+      title: "ALORA — Technology & Digital Studio",
       description:
         "Technology studio building professional websites, custom systems, automations and digital products. Building the future through technology.",
     },
-    projects: { title: "Projects", description: "Real projects and in-house products built by NEXORA: business websites, platforms and SaaS." },
+    projects: { title: "Projects", description: "Real projects and in-house products built by ALORA: business websites, platforms and SaaS." },
     solutions: { title: "Solutions", description: "Digital Experience, Technology Solutions and Digital Products: websites, custom systems, automations and tailored SaaS." },
-    about: { title: "About", description: "Who NEXORA is, our purpose and how we bring technology, design and strategy together." },
+    about: { title: "About", description: "Who ALORA is, our purpose and how we bring technology, design and strategy together." },
     contact: { title: "Contact", description: "Tell us your idea and get a personal reply on WhatsApp. Every quote is tailored to the project." },
     notFound: "Page not found",
   },
-  a11y: { skip: "Skip to content", menuOpen: "Open menu", menuClose: "Close menu", home: "NEXORA, home page", language: "Language", newTab: "(opens in a new tab)" },
+  a11y: { skip: "Skip to content", menuOpen: "Open menu", menuClose: "Close menu", home: "ALORA, home page", language: "Language", newTab: "(opens in a new tab)" },
   nav: { home: "Home", projects: "Projects", solutions: "Solutions", about: "About", contact: "Contact", cta: "Start a project" },
   brand: {
     category: "Technology & Digital Studio",
@@ -312,16 +314,18 @@ const en: Dictionary = {
       lead: "Websites, systems and digital products designed with aesthetic rigor and built with real engineering.",
       pillars: ["Digital Experience", "Technology Solutions", "Digital Products"],
       discover: "Discover more",
+      hint: "Move your cursor — the light bends",
+      hintTouch: "Tap to scatter the light",
     },
     tiles: {
-      label: "NEXORA identity",
+      label: "ALORA identity",
       one: "Design · Technology · Strategy",
-      two: "NEXORA monogram",
+      two: "ALORA monogram",
       three: "Innovation that connects possibilities.",
       four: "Technology & Digital Studio",
     },
     intro: {
-      label: "NEXORA",
+      label: "ALORA",
       text: "We are a technology studio. We create digital experiences, custom systems and our own products — with equal care for form and function, from the first sketch to delivery.",
       aside: "For small businesses, growing companies, startups and entrepreneurs in any industry.",
     },
@@ -347,10 +351,10 @@ const en: Dictionary = {
     work: { label: "Selected work", title: "Real work, visible results." },
     os: {
       label: "Featured",
-      title: "NEXORA OS",
-      text: "A complete management platform built from scratch by NEXORA to bring projects, sales, finance, automations and artificial intelligence together in one place.",
+      title: "ALORA OS",
+      text: "A complete management platform built from scratch by ALORA to bring projects, sales, finance, automations and artificial intelligence together in one place.",
       note: "A real case that shows what we can build for your business.",
-      cta: "Discover NEXORA OS",
+      cta: "Discover ALORA OS",
     },
     manifesto: {
       label: "Manifesto",
@@ -359,8 +363,8 @@ const en: Dictionary = {
     founder: {
       label: "Founder",
       name: "João Pedro Albano",
-      role: "Founder of NEXORA",
-      text: "João Pedro Albano is the founder of NEXORA, responsible for the company's vision and direction.",
+      role: "Founder of ALORA",
+      text: "João Pedro Albano is the founder of ALORA, responsible for the company's vision and direction.",
     },
     faqTitle: "Frequently asked questions",
     contact: { label: "Contact", title: "Shall we build something together?", text: "Tell us your idea. The conversation continues on WhatsApp, with support shaped around your case." },
@@ -368,20 +372,20 @@ const en: Dictionary = {
   projects: {
     label: "Projects",
     title: "Projects that left the drawing board.",
-    lead: "Real websites for real clients, and in-house products that show the full reach of NEXORA.",
+    lead: "Real websites for real clients, and in-house products that show the full reach of ALORA.",
     legend: "Each project is labeled as a client project, in-house product or concept.",
     sections: { overview: "Overview", objective: "Goal", solutions: "What we built", features: "Features", gallery: "Gallery" },
   },
   os: {
     label: "In-house product",
-    lead: "A management platform developed by NEXORA — a SaaS case built from scratch.",
+    lead: "A management platform developed by ALORA — a SaaS case built from scratch.",
     purposeTitle: "Platform goal",
     featuresTitle: "Existing features",
     galleryTitle: "Real interface captures",
     videoTitle: "Video walkthrough",
     videoPending: "Video walkthrough in preparation.",
     ctaTitle: "Need a tailored SaaS?",
-    ctaText: "NEXORA OS is not a product for sale: it demonstrates what we build. NEXORA develops custom platforms and SaaS for your business.",
+    ctaText: "ALORA OS is not a product for sale: it demonstrates what we build. ALORA develops custom platforms and SaaS for your business.",
     cta: "I want to build my platform",
     player: { play: "Play", pause: "Pause", mute: "Mute", unmute: "Unmute", fullscreen: "Full screen", seek: "Video position" },
   },
@@ -444,7 +448,7 @@ const en: Dictionary = {
   about: {
     label: "About",
     title: "Technology with art direction.",
-    who: { title: "Who we are", text: "NEXORA is a technology and digital design studio. We build websites, systems and digital products for companies of different industries and sizes." },
+    who: { title: "Who we are", text: "ALORA is a technology and digital design studio. We build websites, systems and digital products for companies of different industries and sizes." },
     purpose: { title: "Purpose", text: "To use technology to solve real business problems — with solutions that are clear, beautiful and genuinely work." },
     vision: { title: "Vision", text: "Creativity and technology don't compete: they complete each other. What is well designed is easier to use, and what is well built lasts." },
     philosophy: {
@@ -492,7 +496,7 @@ const en: Dictionary = {
       },
       opened: "We opened WhatsApp in a new tab with your message ready. If nothing opened,",
       openedLink: "click here",
-      message: { greeting: "Hi, NEXORA! I found you through the website and would like to talk about a project.", name: "Name", company: "Company", need: "Need", idea: "Idea", footer: "Message sent from the website form." },
+      message: { greeting: "Hi, ALORA! I found you through the website and would like to talk about a project.", name: "Name", company: "Company", need: "Need", idea: "Idea", footer: "Message sent from the website form." },
     },
   },
   faq: [

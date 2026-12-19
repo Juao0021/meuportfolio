@@ -1,10 +1,10 @@
 "use client";
-import Image from "next/image";
 import { useEffect, useRef } from "react";
+import { LightField } from "./LightField";
 
 /**
  * Seção fixa na tela enquanto a rolagem avança: cada frase do manifesto acende
- * na sua vez, enquanto o símbolo ao fundo se aproxima e gira devagar.
+ * na sua vez, enquanto um anel de luz em partículas se desenha ao fundo.
  */
 export function ManifestoScrub({ label, lines }: { label: string; lines: string[] }) {
   const ref = useRef<HTMLElement>(null);
@@ -38,10 +38,7 @@ export function ManifestoScrub({ label, lines }: { label: string; lines: string[
   return (
     <section ref={ref} className="mpin" aria-labelledby="manifesto" style={{ ["--n" as string]: lines.length }}>
       <div className="mpin__stage">
-        <div className="mpin__bg" aria-hidden="true">
-          <Image src="/brand/symbol-close.jpg" alt="" fill sizes="100vw" />
-          <i className="mpin__ring" />
-        </div>
+        <LightField mode="ring" className="mpin__field" />
         <div className="wrap mpin__body">
           <span className="label" id="manifesto">{label}</span>
           <p className="mpin__lines">

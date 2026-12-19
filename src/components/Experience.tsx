@@ -3,7 +3,7 @@
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef } from "react";
 import Lenis from "lenis";
-import { N_PATH } from "@/lib/nmark";
+import { A_PATH } from "@/lib/amark";
 
 const EASE = "cubic-bezier(.76,0,.24,1)";
 
@@ -114,8 +114,8 @@ export function Experience() {
   return (
     <div ref={curtainRef} className="curtain" aria-hidden="true">
       <svg viewBox="0 0 64 64">
-        <path d={N_PATH} pathLength={1} fill="none" stroke="#e9e6e1" strokeWidth="3" strokeLinejoin="round" />
-        <path d={N_PATH} pathLength={1} fill="none" stroke="#ff5a14" strokeWidth="1.2" strokeLinejoin="round" />
+        <path d={A_PATH} pathLength={1} fill="none" stroke="#e9e6e1" strokeWidth="2.2" strokeLinejoin="round" />
+        <path d={A_PATH} pathLength={1} fill="none" stroke="#ff5a14" strokeWidth="1" strokeLinejoin="round" />
       </svg>
     </div>
   );

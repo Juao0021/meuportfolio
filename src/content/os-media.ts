@@ -27,7 +27,7 @@ export function withOsMedia(p: Project): Project {
         .map((f) => {
           const key = f.slice(7, -4);
           const l = LABELS[key] ?? { pt: key, en: key };
-          return { src: `/projetos/nexora-os/${f}`, w: 1440, h: 900, device: "desktop", alt: { pt: `NEXORA OS — ${l.pt}`, en: `NEXORA OS — ${l.en}` } };
+          return { src: `/projetos/nexora-os/${f}`, w: 1440, h: 900, device: "desktop", alt: { pt: `ALORA OS — ${l.pt}`, en: `ALORA OS — ${l.en}` } };
         })
     : [];
   const hasVideo = existsSync(join(pub, "video", "nexora-os-demo.webm")) || existsSync(join(pub, "video", "nexora-os-demo.mp4"));

@@ -59,7 +59,7 @@ export function ProjectView({ locale, project: p }: { locale: Locale; project: P
             <div className="pd-block" data-reveal>
               <h2 className="label">{t.os.videoTitle}</h2>
               <VideoPlayer
-                title={`NEXORA OS — ${t.os.videoTitle}`}
+                title={`ALORA OS — ${t.os.videoTitle}`}
                 sources={p.video?.sources}
                 external={p.video?.external}
                 poster={p.video?.poster}

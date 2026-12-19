@@ -35,13 +35,12 @@ export function Footer({ locale, t }: { locale: Locale; t: Dictionary }) {
             <ul>
               <li><a className="link-u" href={`https://wa.me/${CONTACT.whatsappNumber}`} target="_blank" rel="noopener noreferrer">WhatsApp {CONTACT.whatsappDisplay}<span className="sr-only"> {t.a11y.newTab}</span></a></li>
               <li><a className="link-u" href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></li>
-              <li><a className="link-u" href={CONTACT.instagram} target="_blank" rel="noopener noreferrer">Instagram {CONTACT.instagramHandle}<span className="sr-only"> {t.a11y.newTab}</span></a></li>
             </ul>
           </div>
         </div>
-        <p className="footer__word" aria-hidden="true">NEXORA</p>
+        <p className="footer__word" aria-hidden="true">ALORA</p>
         <div className="footer__bottom">
-          <span>© <Year /> NEXORA. {t.footer.rights}</span>
+          <span>© <Year /> ALORA. {t.footer.rights}</span>
           <span className="mono">{t.brand.category}</span>
         </div>
       </div>

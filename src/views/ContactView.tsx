@@ -1,4 +1,5 @@
 import { ContactForm } from "@/components/ContactForm";
+import { LightField } from "@/components/LightField";
 import { getDictionary } from "@/content/dictionary";
 import type { Locale } from "@/lib/i18n";
 import { Channels, FaqSection, Lines } from "./sections";
@@ -8,7 +9,8 @@ export function ContactView({ locale }: { locale: Locale }) {
   const c = t.contact;
   return (
     <>
-      <section className="page-head" style={{ paddingBottom: "var(--section)" }}>
+      <section className="page-head page-head--light contact-page" style={{ paddingBottom: "var(--section)" }}>
+        <LightField mode="ring" className="page-head__field" />
         <div className="wrap contact">
           <div data-in style={{ display: "grid", gap: 26, alignContent: "start" }}>
             <span className="label" data-reveal>{c.label}</span>
@@ -23,7 +25,7 @@ export function ContactView({ locale }: { locale: Locale }) {
               <ul className="budget">{c.budget.map((b) => <li key={b}>{b}</li>)}</ul>
             </div>
           </div>
-          <div data-reveal style={{ ["--d" as string]: "0.2s" }}>
+          <div className="contact-form" data-reveal style={{ ["--d" as string]: "0.2s" }}>
             <ContactForm t={c.form} />
           </div>
         </div>
